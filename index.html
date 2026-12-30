@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer">
 <title>Loss Time · H&amp;S TECH</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e3151'/%3E%3Cpath d='M4 18h6l4-10 5 16 4-10h5' fill='none' stroke='%234ee4c3' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="icon" href="./favicon.ico"><link rel="apple-touch-icon" href="./losstime.png">
 <style>*{box-sizing:border-box}
 :root{color-scheme:dark;font:16px "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--deep)}
 :root.light{color-scheme:light}
@@ -334,16 +334,80 @@ body.capture #takePhoto{display:none}
 @media(max-width:520px){#vnClock{gap:6px;padding:3px}#vnClock small{font-size:0}#vnClock small:after{content:"VN";font-size:12px}#vnDay{font-size:12px}}
 body.capture #vnClock{display:none}
 @media print{#vnClock{display:none}}
+
+#languageTools{display:flex;align-items:center;gap:3px;padding:3px;background:var(--deep);border-radius:10px;order:0}
+body:not(.capture) #languageTools button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:10px;font-weight:750;min-height:36px;width:40px;padding:2px;border:1px solid transparent;line-height:1}
+#languageTools svg{display:block;width:24px;height:16px;border-radius:2px;pointer-events:none}
+#languageTools button[aria-pressed=true]{color:#231c10;background:#ffcf71}
+body:not(.capture) #languageTools #gear{border-color:var(--edge);margin-left:6px}
+#gear svg{width:19px;height:19px}
+body:not(.capture) .side-info{padding:11px 8px}
+.side-info a{display:flex;gap:9px;align-items:center;text-decoration:none;color:var(--ink);text-align:left;font-size:12px;line-height:1.6}
+.side-info a strong{display:grid;place-items:center;border-radius:50%;width:38px;height:38px;background:#ffcf71;color:#332500;font-size:14px}
+.side-info a small{display:block;color:var(--muted);font-size:12px}
+#settings{width:min(380px,95vw);padding:0;border-radius:16px;max-height:94dvh;background:var(--panel)}
+#settings button{font-size:14px;font-weight:650;border-radius:9px;min-height:38px}
+#settings h2{font-size:18px;border:none;padding:0}
+.prefHead,.prefFoot,.pair{display:flex;align-items:center;gap:9px}
+.prefHead,.prefFoot{justify-content:space-between;padding:13px 16px;border-bottom:1px solid var(--edge)}
+.prefFoot{justify-content:flex-end;border-top:1px solid var(--edge);border-bottom:none}
+.prefBody{padding:16px;display:grid;gap:13px}
+.prefBody b{font-size:15px}
+.prefBody p{font-size:13px;color:var(--muted);line-height:1.45}
+.prefBody label{font-size:14px;font-weight:650}
+.prefBody input[type=range]{display:block;width:100%;padding:0;margin:5px 0 0;min-height:17px;height:17px;accent-color:#ffce67;box-shadow:none}
+.prefBody output{float:right;color:var(--orange)}
+.pair button{flex:1}
+#settings .pair button[aria-pressed=true]{outline:1px solid #ffce67;outline-offset:1px}
+#exitPrefs{font-size:22px!important;padding:0 12px}
+#clearWall{color:#ff8383}.light #clearWall{color:#a02525}
+#prefError:empty{display:none}
+.sample{overflow:hidden;height:117px;border-radius:9px;background:var(--deep)}
+#wallSample,#wallLayer{background:var(--bg);background-position:center;background-size:cover;background-repeat:no-repeat}
+#wallSample{width:100%;height:100%}
+#wallLayer{position:fixed;inset:0;z-index:-1;pointer-events:none}
+body.wall{isolation:isolate;background:none}
+body.wall:not(.capture) :is(.top,.metric,.card,#tools,header,.fileBar){backdrop-filter:none}
+@media(min-width:741px){body:not(.capture) .top .options{gap:6px;max-width:100%}}
+@media(max-width:740px){#languageTools{grid-column:1/-1;justify-content:center;gap:6px}body:not(.capture) #languageTools button{flex:1;flex-direction:row;gap:5px;min-height:35px;font-size:12px}#languageTools svg{width:20px}}
+body.capture :is(#languageTools,#wallLayer){display:none}
+@media print{#wallLayer,#languageTools{display:none}}
+#appearanceForm .side-info{display:block;margin:0 16px 14px;background:var(--control);border-radius:12px} body:not(.capture) .side-info a b{font-size:12px}
+@media screen and (min-width:1200px){
+ body:not(.capture) .wrap.head{padding:20px 0 19px;gap:11px;width:calc(100% - 24px)}
+ body:not(.capture) #vnClock,body:not(.capture) .side-info{display:flex;width:100%;border-radius:12px;background:var(--panel);border:1px solid var(--edge);box-shadow:none;padding:0}
+ body:not(.capture) #vnClock{height:103px;min-height:103px;gap:5px;justify-content:center}
+ body:not(.capture) #vnClock small{font:700 11px Verdana,Arial,sans-serif;color:var(--muted)}
+ body:not(.capture) #vnTime{font:700 31px/1.14 Verdana,Arial,sans-serif;letter-spacing:0}
+ body:not(.capture) #vnDay{font:700 14px Verdana,Arial,sans-serif;text-transform:none}
+ body:not(.capture) .side-info{height:65px;min-height:65px;margin:0;align-items:center;padding:0 12px}
+ body:not(.capture) .side-info a{width:100%;gap:10px;white-space:nowrap}
+ body:not(.capture) .side-info a b{font:700 11.5px Verdana,Arial,sans-serif;letter-spacing:-.45px}
+ body:not(.capture) .side-info a small{font:600 11px Arial,sans-serif;margin-top:4px}
+ body:not(.capture) .side-info a strong{flex:none;font:700 13px Arial,sans-serif}
+ :root:not(.light) body:not(.capture) :is(#vnClock,.side-info){background:#242424;border-color:#494949;color:#ddd}
+ :root:not(.light) body:not(.capture) :is(#vnClock small,.side-info small){color:#aaa}
+ :root:not(.light) body:not(.capture) #vnTime{color:#e5b44f}
+ :root:not(.light) body:not(.capture) .side-info a strong{background:#dfb35d}
+ :root:not(.light) body:not(.capture) .side-info a b{color:#ddd}
+ body:not(.capture) #vnClock:hover,body:not(.capture) .side-info:hover{border-color:var(--orange)}
+}
 </style>
 </head>
-<body>
+<body><div id="wallLayer" aria-hidden="true"></div>
 <header><div class="wrap head">
-<div class="logo"><svg viewBox="0 0 38 38" width="38" height="38" fill="none" aria-hidden="true"><defs><linearGradient id="brand" x2="1" y2="1"><stop stop-color="#23c7ff"/><stop offset="1" stop-color="#8342fb"/></linearGradient></defs><rect x="1" y="1" width="36" height="36" rx="10" fill="url(#brand)"/><path d="M6 20h7l4-11 5 20 4-12h6" stroke="white" stroke-width="2.7" stroke-linejoin="round"/></svg><div><b>H&amp;S TECH</b><small>LOSS TIME  /  SUB A</small></div></div>
-<div class="menuLabel">BÁO CÁO</div><nav aria-label="Trang báo cáo"><button data-tab="line"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-5 4 3 6-8M17 5h4v4"/></svg> Loss Time theo line</button><button data-tab="eqm"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 16v-5h3v5zM11 16V4h3v12zM17 16V8h3v8z"/></svg> Hiệu suất EQM</button><button data-tab="detail"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 4a1.8 1.8 0 0 1 3 0L22 19a1.5 1.5 0 0 1-1.5 2h-17A1.5 1.5 0 0 1 2 19ZM12 10v4m0 3v.1"/></svg> Sự cố Stop Line</button></nav><button id="vnClock" title="Chọn ngày xem báo cáo" aria-haspopup="dialog"><small>Việt Nam · UTC+7</small><time id="vnTime"></time><span id="vnDay"></span></button><div class="side-info"><b>H&amp;S TECH</b><br>Sản xuất · SUB A</div>
+<div class="logo"><img src="./losstime.png" alt="LossTime" width="46" height="46"><div><b>H&amp;S TECH</b><small>LOSS TIME  /  SUB A</small></div></div>
+<div class="menuLabel">BÁO CÁO</div><nav aria-label="Trang báo cáo"><button data-tab="line"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M7 15l4-5 4 3 6-8M17 5h4v4"/></svg> Loss Time theo line</button><button data-tab="eqm"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18M5 16v-5h3v5zM11 16V4h3v12zM17 16V8h3v8z"/></svg> Hiệu suất EQM</button><button data-tab="detail"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.5 4a1.8 1.8 0 0 1 3 0L22 19a1.5 1.5 0 0 1-1.5 2h-17A1.5 1.5 0 0 1 2 19ZM12 10v4m0 3v.1"/></svg> Sự cố Stop Line</button></nav><button id="vnClock" title="Chọn ngày xem báo cáo" aria-haspopup="dialog"><small>Việt Nam · UTC+7</small><time id="vnTime"></time><span id="vnDay"></span></button><div class="side-info"><a href="tel:0969846222"><strong>TH</strong><span><b>A TUẤN INNOVATION</b><small>0969.846.222</small></span></a></div>
 
 </div></header>
 <main class="wrap">
-<div class="top"><div><div id="overline"></div><h1 id="title"></h1></div><div class="options"><button class="theme" id="theme" aria-label="Đổi màu giao diện"></button><button id="chooseExcel" class="primary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V3m-6 6 6-6 6 6M4 14v6h16v-6"/></svg>Nhập Excel</button><button id="saveReport" class="primary" title="Lưu trên máy và đồng bộ báo cáo chung"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3zM8 3v6h8V3M7 21v-8h10v8"/></svg>Lưu</button><button id="takePhoto">Chụp ảnh</button><input hidden type="file" id="excelFile" accept=".xlsx,.xlsm,.xlsb"></div></div>
+<div class="top"><div><div id="overline"></div><h1 id="title"></h1></div><div class="options"><div id="languageTools" role="group" aria-label="Language">
+<button data-lang="en" title="English"><svg viewBox="0 0 60 36"><rect width="60" height="36" fill="#103779"/><path d="M0 0L60 36M60 0L0 36" stroke="white" stroke-width="7"/><path d="M0 0L60 36M60 0L0 36" stroke="#cb1733" stroke-width="3"/><path d="M30 0V36M0 18H60" stroke="white" stroke-width="12"/><path d="M30 0V36M0 18H60" stroke="#cb1733" stroke-width="7"/></svg>EN</button>
+<button data-lang="vi" title="Tiếng Việt"><svg viewBox="0 0 60 36"><rect width="60" height="36" fill="#df1b21"/><path fill="#ffec22" d="M30 4l3.2 10H44l-8.7 6.2 3.4 10.2L30 24l-8.7 6.4 3.4-10.2L16 14h10.8z"/></svg>VI</button>
+<button data-lang="ko" title="한국어"><svg viewBox="0 0 60 36"><rect width="60" height="36" fill="white"/><g transform="rotate(32 30 18)"><circle cx="30" cy="18" r="10" fill="#06489a"/><path fill="#d41e3c" d="M20 18a10 10 0 0 1 20 0a5 5 0 0 0-10 0a5 5 0 0 1-10 0"/></g><g stroke="#151515" stroke-width="2.1"><path transform="rotate(34 12 9)" d="M8 4v11m4-11v11m4-11v11"/><path transform="rotate(-34 48 9)" d="M44 4v5m0 1v5m4-11v11m4-11v5m0 1v5"/><path transform="rotate(-34 12 27)" d="M8 21v11m4-11v5m0 1v5m4-11v11"/><path transform="rotate(34 48 27)" stroke-dasharray="4.7 1.6" d="M44 21v11m4-11v11m4-11v11"/></g></svg>KO</button>
+<button id="gear" aria-label="Cài đặt giao diện" title="Cài đặt giao diện"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><circle cx="12" cy="12" r="3.4"/><path d="M9 4l1-2h4l1 2 2 1 2-.4 2 3.4-1.5 2v4l1.5 2-2 3.4-2-.4-2 1-1 2h-4l-1-2-2-1-2 .4L3 16l1.5-2v-4L3 8l2-3.4L7 5z"/></svg></button>
+</div>
+<button class="theme" id="theme" aria-label="Đổi màu giao diện"></button><button id="chooseExcel" class="primary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V3m-6 6 6-6 6 6M4 14v6h16v-6"/></svg>Nhập Excel</button><button id="saveReport" class="primary" title="Lưu trên máy và đồng bộ báo cáo chung"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3zM8 3v6h8V3M7 21v-8h10v8"/></svg>Lưu</button><button id="takePhoto">Chụp ảnh</button><input hidden type="file" id="excelFile" accept=".xlsx,.xlsm,.xlsb"></div></div>
 <div class="fileBar"><div id="sync" role="status"></div><span id="fileStatus" role="status">Chọn file Loss Time (.xlsb, .xlsx, .xlsm) để xem riêng trên máy.</span><button hidden id="openSaved">Mở bản lưu</button><button hidden id="deleteSaved" title="Xóa bản lưu trên trình duyệt này">Xóa bản lưu</button><button hidden id="restoreReport">Về báo cáo chung</button></div><div id="tools"></div>
 <section id="metrics"></section>
 <div id="notice"></div>
@@ -353,6 +417,22 @@ body.capture #vnClock{display:none}
 <dialog id="cloudDialog"><form id="cloudForm"><h2>Lưu trên máy và Supabase</h2><p id="cloudInfo"></p><p>Mọi người có đường dẫn sẽ xem được toàn bộ báo cáo, kể cả chi tiết sự cố. Bộ lọc và file Excel gốc vẫn ở trên máy.</p><label>Mã cập nhật<input type="password" id="writeCode" autocomplete="off" required></label><p role="status" id="cloudError"></p><div class="flex"><button id="cancelCloud" type="button">Hủy</button><button id="confirmCloud" class="primary">Xác nhận lưu</button></div></form></dialog>
 <dialog id="photoDialog"><button class="close" id="closePhoto" aria-label="Đóng ảnh">×</button><h2>Ảnh báo cáo</h2><p role="status" id="photoStatus"></p><div class="flex"><button class="primary" id="sharePhoto">Chia sẻ</button><button id="copyPhoto">Sao chép ảnh</button><a id="downloadPhoto" download>Tải PNG</a></div><img id="photoPreview" alt="Xem trước ảnh báo cáo"></dialog>
 <dialog id="calendarDialog" aria-labelledby="calendarTitle"><form id="calendarForm"><h2 id="calendarTitle">Chọn ngày báo cáo</h2><label>Ngày xem báo cáo<input id="calendarDate" type="date" required></label><div class="flex"><button id="calendarCancel" type="button">Hủy</button><button class="primary" type="submit">Xem báo cáo</button></div></form></dialog>
+<dialog id="settings" aria-labelledby="appearanceTitle">
+<form id="appearanceForm">
+<div class="prefHead"><h2 id="appearanceTitle">Cài đặt giao diện</h2><button type="button" id="exitPrefs" aria-label="Đóng">×</button></div>
+<div class="prefBody">
+<div class="pair"><button type="button" id="dayTheme">Sáng</button><button type="button" id="nightTheme">Tối</button></div>
+<b>Hình nền tùy chọn</b>
+<p>Ảnh chỉ lưu trong trình duyệt này. Xóa ảnh để dùng lại nền mặc định của chế độ đang chọn.</p>
+<div class="sample"><div id="wallSample"></div></div>
+<div class="pair"><button type="button" id="chooseWall">Chọn ảnh</button><button type="button" id="clearWall">Xóa hình nền</button></div>
+<input type="file" hidden accept="image/jpeg,image/png,image/webp,image/avif" id="wallFile">
+<label>Độ sáng<output id="brightnessValue" for="brightness"></output><input type="range" min="0" max="100" id="brightness"></label>
+<label>Làm mờ<output id="blurValue" for="soften"></output><input type="range" min="0" max="24" id="soften"></label>
+<p id="prefError" role="status"></p>
+</div>
+<div class="prefFoot"><button type="button" id="cancelPrefs">Hủy</button><button id="applyPrefs" class="primary" type="submit">Lưu</button></div>
+</form></dialog>
 <dialog id="incident"><button data-act="close" aria-label="Đóng" class="close">×</button><div id="sheet"></div></dialog>
 <script id="snapshot" type="application/json">{"year":2026,"week":52,"cols":[[0,null,0,null,23,302,60.33666666666667,419098.4866666667,11.5,302,30.168333333333337,104774.62166666667,50,null,0,-50,145,729.8333333333333,20.000000000000007,-125,195,97.5,null,20.000000000000007,-175,0,null,null,63698,-100.6666666666667,-355299.82,63698,null,null,null,null],
 [15,294,9.003333333333332,39704.7,7,294,7.93,16319.939999999999,11,294,8.466666666666665,54762.39999999999,145,490,0,-145,75,245,65.00000000000009,-9.999999999999915,220,110,661.5,65.00000000000009,-154.99999999999991,39714,0,9.30000000000291,15701,-318.5000000000004,-300.4399999999987,55415,-318.5000000000004,0.5224394724755632,-291.1399999999958,0.4775605275244367],
@@ -2143,7 +2223,7 @@ async function cloudRequest(path,body){
  return res.json();
 }
 async function checkVersion(){
- if(loading||$('calendarDialog').open||$('photoDialog').open||$('cloudDialog').open||document.hidden||checking||location.protocol==='file:')return;
+ if(loading||$('settings').open||$('calendarDialog').open||$('photoDialog').open||$('cloudDialog').open||document.hidden||checking||location.protocol==='file:')return;
  checking=true;
  try{
   const [meta]=await cloudRequest('lt_reports?select=revision&single=eq.true');
@@ -2250,7 +2330,7 @@ $('excelFile').onchange=async ev=>{
  finally{clearTimeout(timer);reader?.terminate();lockFiles(false)}
 };
 
-function savedReport(action,value){
+function savedReport(action,value,key='current'){
  return new Promise((resolve,reject)=>{
   const request=indexedDB.open('LossTime-reports',1);
   request.onupgradeneeded=()=>request.result.createObjectStore('reports');
@@ -2259,7 +2339,7 @@ function savedReport(action,value){
    const db=request.result;
    const tx=db.transaction('reports',action==='get'?'readonly':'readwrite');
    const store=tx.objectStore('reports');
-   const op=action==='put'?store.put(value,'current'):store[action]('current');
+   const op=action==='put'?store.put(value,key):store[action](key);
    tx.oncomplete=()=>resolve(op.result);
    tx.onabort=()=>reject(tx.error);
    db.close();
@@ -2411,7 +2491,9 @@ const vnDay=new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',weekday
 function updateClock(){
  const now=new Date();
  $('vnTime').textContent=vnTime.format(now);
- $('vnDay').textContent=vnDay.format(now);
+ const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit',year:'numeric'}).format(now);
+ const weekday=new Date(parts.split('/').reverse().join('-')+'T00:00:00Z').getUTCDay();
+ $('vnDay').textContent=document.documentElement.lang==='vi'?(weekday?'Thứ '+(weekday+1):'Chủ nhật')+', '+parts:new Intl.DateTimeFormat(document.documentElement.lang,{timeZone:'Asia/Ho_Chi_Minh',weekday:'short',day:'2-digit',month:'2-digit',year:'numeric'}).format(now);
 }
 const wideScreen=matchMedia('(min-width:1200px)');
 function positionClock(){
@@ -2434,5 +2516,275 @@ $('calendarForm').onsubmit=e=>{
  anchor=$('calendarDate').value;
  periodMode='day';applyPeriod();$('calendarDialog').close();render();window.scrollTo(0,0);
 };
+
+let wallPrefs={photo:null,brightness:100,soften:0},draftWall,wallURL='',oldLight=false,previewId=0;
+const currentLight=()=>document.documentElement.classList.contains('light');
+function paintWall(p){
+ if(draftWall!==p.photo||(!wallURL&&p.photo)){
+  if(wallURL)URL.revokeObjectURL(wallURL);
+  wallURL=p.photo?URL.createObjectURL(p.photo):'';
+  draftWall=p.photo;
+ }
+ document.body.classList.add('wall');
+ for(const id of ['wallSample','wallLayer']){
+  const css=$(id).style;
+  css.backgroundImage=wallURL?'url("'+wallURL+'")':'';
+  css.filter='brightness('+p.brightness+'%) blur('+p.soften+'px)';
+  css.transform='scale('+(1+p.soften/120)+')';
+ }
+ $('brightnessValue').textContent=p.brightness+'%';$('blurValue').textContent=p.soften+'px';
+ $('clearWall').disabled=!p.photo;
+ $('dayTheme').setAttribute('aria-pressed',currentLight());
+ $('nightTheme').setAttribute('aria-pressed',!currentLight());
+}
+const currentWall=()=>({photo:draftWall,brightness:+$('brightness').value,soften:+$('soften').value});
+function previewLight(light){
+ document.documentElement.classList.toggle('light',light);paintWall(currentWall());
+}
+const preferencesLoaded=savedReport('get',null,'appearance').then(p=>{if(p)wallPrefs=p;paintWall(wallPrefs)}).catch(()=>paintWall(wallPrefs));
+$('gear').onclick=async()=>{
+ await preferencesLoaded;
+ oldLight=currentLight();
+ $('brightness').value=wallPrefs.brightness;$('soften').value=wallPrefs.soften;
+ $('prefError').textContent='';paintWall(wallPrefs);
+ $('settings').showModal();
+};
+$('dayTheme').onclick=()=>previewLight(true);
+$('nightTheme').onclick=()=>previewLight(false);
+$('brightness').oninput=$('soften').oninput=()=>paintWall(currentWall());
+$('chooseWall').onclick=()=>$('wallFile').click();
+$('clearWall').onclick=()=>{previewId++;paintWall({...currentWall(),photo:null});$('prefError').textContent=''};
+$('wallFile').onchange=async ev=>{
+ const file=ev.target.files[0];ev.target.value='';if(!file)return;
+ const id=++previewId;
+ $('prefError').textContent='';$('applyPrefs').disabled=true;
+ try{
+  if(!/^image\/(png|jpeg|webp|avif)$/.test(file.type)||file.size>20*1024*1024)throw Error();
+  const bmp=await createImageBitmap(file),scale=Math.min(1,2560/Math.max(bmp.width,bmp.height));
+  const c=document.createElement('canvas');c.width=Math.max(1,Math.round(bmp.width*scale));c.height=Math.max(1,Math.round(bmp.height*scale));
+  c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);bmp.close();
+  const photo=await new Promise(done=>c.toBlob(done,'image/jpeg',.92));
+  if(!photo)throw Error();
+  if(id===previewId)paintWall({...currentWall(),photo});
+ }catch{if(id===previewId)$('prefError').textContent='Chọn ảnh JPG, PNG, WebP hoặc AVIF tối đa 20 MB.'}
+ finally{if(id===previewId)$('applyPrefs').disabled=false}
+};
+function cancelSettings(){
+ previewId++;$('applyPrefs').disabled=false;
+ document.documentElement.classList.toggle('light',oldLight);
+ paintWall(wallPrefs);$('settings').close();
+}
+$('settings').oncancel=e=>{e.preventDefault();cancelSettings()};
+$('exitPrefs').onclick=$('cancelPrefs').onclick=cancelSettings;
+$('appearanceForm').onsubmit=async e=>{
+ e.preventDefault();const next=currentWall();
+ try{
+  await savedReport('put',next,'appearance');wallPrefs=next;
+  appearance(currentLight());$('settings').close();
+ }catch{$('prefError').textContent='Không thể lưu cài đặt trên trình duyệt này.'}
+};
+const contact=document.querySelector('.side-info');
+function placeContact(){
+ if(wideScreen.matches)document.querySelector('.wrap.head').append(contact);
+ else $('appearanceForm').append(contact);
+}
+wideScreen.addEventListener('change',placeContact);placeContact();
+
+const phrases=`Số liệu từ bảng EQM đã lưu.|From the saved EQM worksheet.|저장된 EQM 시트 기준입니다.
+Tính theo công thức EQM từ bảng Nhập và Data.|Calculated from Nhập and Data using EQM formulas.|Nhập 및 Data 시트에서 EQM 공식으로 계산했습니다.
+Dấu — là ô trống hoặc không đủ dữ liệu. Kế hoạch có thể bao gồm cả ngày chưa sản xuất.|A dash means empty or insufficient data. Plans may include days without production.|—는 빈칸 또는 데이터 부족입니다. 계획에 미생산일이 포함될 수 있습니다.
+Wost Week và Data|Wost Week and Data|Wost Week 및 Data
+Nhập và Data|Nhập and Data|Nhập 및 Data
+Cần kiểm tra W/T|Review W/T|W/T 확인 필요
+Chọn Tuần để xem bảng hiệu suất EQM đầy đủ.|Choose Week to see the full EQM table.|전체 EQM 표를 보려면 주를 선택하세요.
+Sản lượng chỉ có theo ca. Không đủ dữ liệu để tính hiệu suất riêng cho khu vực hoặc line.|Output is recorded by shift. Area and line efficiency cannot be calculated separately.|생산량은 근무조별로만 기록되어 구역 및 라인별 효율을 따로 계산할 수 없습니다.
+Chưa ghi nhận thời gian dừng line trong tuần|No downtime recorded this week|이번 주 정지 기록 없음
+Không có sự cố phù hợp.|No matching incidents.|일치하는 정지 내역이 없습니다.
+Chọn Xóa lọc để xem toàn bộ dữ liệu.|Clear filters to see all data.|필터를 해제하여 전체 데이터를 확인하세요.
+Đã mở báo cáo chung mới nhất. Bản lưu trên máy vẫn còn.|Latest shared report opened. Local copy retained.|최신 공유 보고서를 열었습니다. 기기 저장본은 유지됩니다.
+Xem bản chung mới|View latest report|최신 보고서 보기
+Chưa đồng bộ được|Sync unavailable|동기화 실패
+Đã sao chép ảnh. Mở nhóm chat rồi dán ảnh.|Image copied. Paste it in your chat.|이미지 복사 완료. 채팅에 붙여넣으세요.
+Đã xóa bản lưu. Báo cáo đang xem vẫn mở.|Saved copy deleted. Current report remains open.|저장본이 삭제되었습니다. 현재 보고서는 그대로 유지됩니다.
+Hãy kiểm tra lại báo cáo chung.|Please check the shared report.|공유 보고서를 확인하세요.
+Cài đặt giao diện|Appearance|화면 설정
+Hình nền tùy chọn|Custom background|사용자 배경
+Ảnh chỉ lưu trong trình duyệt này. Xóa ảnh để dùng lại nền mặc định của chế độ đang chọn.|Saved only in this browser. Remove the image to restore the default background.|이 브라우저에만 저장됩니다. 이미지를 삭제하면 기본 배경으로 돌아갑니다.
+Chọn ảnh|Choose image|사진 선택
+Xóa hình nền|Remove image|배경 삭제
+Độ sáng|Brightness|밝기
+Làm mờ|Blur|흐림
+Sáng|Light|라이트
+Tối|Dark|다크
+Hủy|Cancel|취소
+Nhập Excel|Import Excel|엑셀 열기
+Lưu|Save|저장
+Chụp ảnh|Capture|화면 캡처
+Đang chụp…|Capturing…|캡처 중…
+Mở bản lưu|Open saved|저장본 열기
+Xóa bản lưu|Delete saved|저장본 삭제
+Về báo cáo chung|Shared report|공유 보고서
+Báo cáo chung|Shared report|공유 보고서
+BÁO CÁO|REPORTS|보고서
+Excel trên máy|Local Excel|로컬 엑셀
+Đã đồng bộ|Synced|동기화 완료
+Đã lưu trên máy và Supabase|Saved locally and to Supabase|기기 및 Supabase 저장 완료
+Đã lưu trên máy|Saved locally|기기 저장 완료
+Dữ liệu chung đã đồng bộ|Shared data synced|공유 데이터 동기화 완료
+Chỉ xem trên máy|Local preview|기기에서만 보기
+Bản lưu trên máy|Saved locally|기기 저장본
+Việt Nam|Vietnam|베트남
+Chọn ngày báo cáo|Choose report date|보고 날짜 선택
+Ngày xem báo cáo|Report date|보고 날짜
+Xem báo cáo|View report|보고서 보기
+Thống kê Loss Time theo line|Loss Time by line|라인별 손실 시간
+Loss Time theo line|Loss Time by line|라인별 손실 시간
+Phân tích hiệu suất EQM|EQM performance analysis|EQM 효율 분석
+Hiệu suất EQM|EQM performance|EQM 효율
+Chi tiết sự cố Stop Line|Line stop details|라인 정지 상세
+Sự cố Stop Line|Line stops|라인 정지
+SỰ CỐ MỚI NHẤT|LATEST INCIDENT|최근 발생일
+Khu vực|Area|구역
+Tất cả phân loại|All categories|전체 분류
+Tất cả|All|전체
+Đặt lại|Reset|초기화
+Kỳ báo cáo|Period|기간
+Dữ liệu sự cố|Incidents|정지 내역
+Mới nhất|Latest|최신
+In / PDF|Print / PDF|인쇄 / PDF
+Tải CSV|Export CSV|CSV 저장
+Loss Time theo khu vực và line|Loss Time by area and line|구역 및 라인별 손실 시간
+Xem sự cố|View incidents|정지 내역 보기
+Không có sự cố trong kỳ đã chọn.|No incidents in this period.|선택한 기간에 정지 내역이 없습니다.
+Tổng Loss Time|Total Loss Time|총 손실 시간
+Line phát sinh|Affected lines|발생 라인
+Loss Time năm|Annual Loss Time|연간 손실 시간
+dòng sự cố|incidents|건
+sự cố|incidents|건
+Sự cố|Incidents|발생 건수
+khu vực|areas|구역
+Loss Time theo tháng|Monthly Loss Time|월별 손실 시간
+Tỷ trọng theo line|Share by line|라인별 비중
+Thời gian dừng theo ngày|Daily downtime|일별 정지 시간
+So sánh 4 tuần|4-week comparison|최근 4주 비교
+Chi tiết theo ca và line|Breakdown by shift and line|근무조 및 라인별 상세
+Chọn ô số liệu để xem sự cố · Đơn vị phút|Select a value for details · Minutes|값을 선택하면 상세 표시 · 분
+OTHER gồm các line ngoài AUTO 1–5 và SMALL MATERIAL. Tổng được tính trước khi làm tròn.|OTHER includes all remaining lines. Totals use unrounded values.|OTHER는 나머지 라인입니다. 반올림 전 합계입니다.
+Tuần trước|Previous week|지난주
+TUẦN|WEEK|주
+Tuần|Week|주
+Tháng|Month|월
+Năm|Year|연도
+Ngày|Day|일
+TỔNG|TOTAL|합계
+Tổng|Total|합계
+Ca A|Shift A|A조
+Ca C|Shift C|C조
+Ca|Shift|근무조
+Phút|Minutes|분
+phút|min|분
+giờ|h|시간
+Sản lượng đến|Output through|생산 기준일
+Sự cố đến|Incidents through|정지 기준일
+Nguồn Excel|Excel source|엑셀 원본
+Sản lượng thực tế|Actual output|실적
+Chênh lệch CAPA sản xuất|Production capacity gap|생산 능력 차이
+Chênh lệch CAPA|Capacity gap|생산 능력 차이
+Tỷ lệ sản xuất|Production rate|생산율
+Tỷ lệ EQM|EQM ratio|EQM 비율
+Kế hoạch|Plan|계획
+Chênh lệch Loss Time|Loss Time variance|손실 시간 차이
+Chênh|Variance|차이
+Hiệu suất theo ca · 효율 분석|Shift performance|근무조별 효율 분석
+CAPA và sản lượng tính bằng EA · W/T tính bằng giờ|CAPA and output in EA · W/T in hours|CAPA 및 생산량 단위 EA · W/T 단위 시간
+Nhóm line|Line group|라인 그룹
+Nhóm|Group|그룹
+Chỉ tiêu|Metric|항목
+KH Loss Time dự kiến|Planned Loss Time|계획 손실 시간
+Sản lượng do Loss Time EQM|EQM output loss|EQM 생산 손실
+Sản lượng do Loss Time|Lost output|생산 손실
+Loss Time EQM thực tế|Actual EQM Loss Time|실제 EQM 손실 시간
+Trung bình kế hoạch|Plan average|계획 평균
+Bộ lọc sự cố|Incident filters|정지 필터
+Tìm sự cố|Search incidents|정지 검색
+Từ ngày|From|시작일
+Đến ngày|To|종료일
+Phân loại|Category|분류
+Xóa lọc|Clear filters|필터 해제
+Số dòng sự cố|Incident count|정지 건수
+dòng gốc|source rows|원본 행
+Trong|Out of|전체
+Thời gian từ phát sinh đến khắc phục|Time to resolution|복구 시간
+Theo tỷ lệ máy hỏng|Based on machine failure ratio|고장 설비 비율 기준
+Theo bộ lọc hiện tại|Current filters|현재 필터
+Chọn dòng để xem toàn bộ 25 cột · Kéo ngang để xem thêm|Select a row for all 25 fields · Scroll horizontally|행 선택 시 25개 항목 표시 · 좌우 스크롤
+Ngày mới nhất|Newest first|최신순
+Ngày cũ nhất|Oldest first|오래된 순
+Loss Time cao nhất|Highest loss|손실 시간 내림차순
+Loss Time thấp nhất|Lowest loss|손실 시간 오름차순
+Tên line A–Z|Line A–Z|라인명 순
+Xem 25 trường|View all 25 fields|25개 항목 보기
+Dòng|Rows|행
+Trang|Page|페이지
+Đầu|First|처음
+Trước|Prev|이전
+Tiếp|Next|다음
+Cuối|Last|마지막
+Tổng máy|Machines|전체 설비
+Số máy hỏng|Failed machines|고장 설비
+Công đoạn|Process|공정
+Tên lỗi chi tiết|Failure details|상세 불량명
+Tên lỗi|Failure|불량명
+Giờ phát sinh|Start time|발생 시간
+Giờ khắc phục|End time|복구 시간
+Nội dung khắc phục|Corrective action|조치 내용
+Người phụ trách|Owner|담당자
+Ảnh báo cáo|Report image|보고서 이미지
+Chia sẻ|Share|공유
+Sao chép ảnh|Copy image|이미지 복사
+Tải PNG|Download PNG|PNG 저장
+Kiểm tra ảnh trước khi chia sẻ.|Check the image before sharing.|공유 전 이미지를 확인하세요.
+Ảnh gồm các sự cố trên trang đang xem.|Includes incidents on this page.|현재 페이지의 정지 내역입니다.
+Lưu trên máy và Supabase|Save locally and to Supabase|기기 및 Supabase에 저장
+Mọi người có đường dẫn sẽ xem được toàn bộ báo cáo, kể cả chi tiết sự cố. Bộ lọc và file Excel gốc vẫn ở trên máy.|Anyone with the link can see the full report and incident details. Filters and the Excel file stay on this device.|링크가 있는 모든 사람이 정지 상세 내역을 포함한 전체 보고서를 볼 수 있습니다. 필터와 엑셀 원본은 기기에 남습니다.
+Mã cập nhật|Update code|업데이트 코드
+Xác nhận lưu|Confirm save|저장 확인
+Mã cập nhật không đúng.|Invalid update code.|코드가 올바르지 않습니다.
+Đang lưu…|Saving…|저장 중…
+Chọn file Loss Time (.xlsb, .xlsx, .xlsm) để xem riêng trên máy.|Open a Loss Time workbook for a local preview.|Loss Time 엑셀 파일을 선택하여 미리 보세요.`;
+const lexicon=new Map(phrases.split(/\r?\n/).map(line=>{const [vi,en,ko]=line.split('|');return [vi,{vi,en,ko}]}));
+const pattern=new RegExp('(?<![\\p{L}])('+Array.from(lexicon.keys()).sort((a,b)=>b.length-a.length).map(v=>v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')(?![\\p{L}])','gu');
+const originals=new WeakMap();
+let language='vi';
+function tr(s){return language==='vi'?s:s.replace(pattern,m=>lexicon.get(m)[language])}
+function translateTree(root){
+ const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+ let n;
+ while(n=walk.nextNode()){
+  if(!n.data.trim()||n.parentElement.closest('script,style,svg,#languageTools,.side-info,#vnDay,#vnTime,.remark,.inc tbody,.incidentItem b,.incidentItem span:last-of-type,.summaryPhone tbody,.phoneTable small,select[data-f] option:not(:first-child),#area option:not(:first-child),#lineNo option:not(:first-child),#kind option:not(:first-child),.fields div:not(:has(small))'))continue;
+  if(n.parentElement.closest('.fields')&&!n.parentElement.matches('small'))continue;
+  const memo=originals.get(n);
+  const source=memo&&memo.last===n.data?memo.source:n.data;
+  const result=tr(source);
+  if(result!==n.data){originals.set(n,{source,last:result});n.data=result}
+ }
+ const input=document.querySelector('input[data-f=q]');
+ if(input)input.placeholder={vi:'Mã, tên lỗi, người phụ trách…',en:'ID, failure, owner…',ko:'번호, 불량명, 담당자…'}[language];
+}
+function setLanguage(lang){
+ language=['en','ko','vi'].includes(lang)?lang:'vi';
+ document.documentElement.lang=language;
+ for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pressed',b.dataset.lang===language);
+ updateClock();translateTree(document.body);
+ try{localStorage.setItem('lt-language',language)}catch{}
+}
+$('languageTools').onclick=e=>{const b=e.target.closest('[data-lang]');if(b)setLanguage(b.dataset.lang)};
+try{setLanguage(localStorage.getItem('lt-language'))}catch{setLanguage('vi')}
+new MutationObserver(changes=>{
+ if(language==='vi')return;
+ const targets=new Set(changes.map(m=>m.target).filter(el=>el.isConnected&&!['vnDay','vnTime'].includes(el.id)));
+ for(const el of targets)translateTree(el);
+}).observe(document.body,{subtree:true,childList:true});
+
 </script>
 </body></html>
