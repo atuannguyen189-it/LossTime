@@ -191,6 +191,12 @@ body.capture :is(#fileStatus,#chooseExcel){display:none} body.capture .fileBar{b
 .lossBar b{display:inline-block;text-align:right;width:100px}
 @media(max-width:680px){.scope label,.scope select,.periods,.periods button{flex:auto}.scope label{justify-content:space-between}.scope select{max-width:170px}.periods button{padding-inline:5px}}
 body.capture .scope{display:none!important}
+
+#chooseExcel,#saveReport{display:inline-flex;align-items:center;justify-content:center} #saveReport{order:4;gap:7px;font-weight:700}
+body:not(.capture) #chooseExcel{background:var(--control);color:var(--ink);border-color:var(--edge)}
+body.capture :is(#saveReport,#openSaved,#deleteSaved){display:none}
+@media print{#saveReport{display:none!important}}
+@media(max-width:520px){body:not(.capture) .top .options{gap:4px}body:not(.capture) .options button{min-width:0;padding:6px 8px;font-size:14px}}
 </style>
 </head>
 <body>
@@ -200,8 +206,8 @@ body.capture .scope{display:none!important}
 
 </div></header>
 <main class="wrap">
-<div class="top"><div><div id="overline"></div><h1 id="title"></h1></div><div class="options"><button class="theme" id="theme" aria-label="Đổi màu giao diện"></button><button id="chooseExcel" class="primary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V3m-6 6 6-6 6 6M4 14v6h16v-6"/></svg>Nhập Excel</button><input hidden type="file" id="excelFile" accept=".xlsx,.xlsm,.xlsb"></div></div>
-<div class="fileBar"><div id="sync" role="status"></div><span id="fileStatus" role="status">Chọn file Loss Time (.xlsb, .xlsx, .xlsm) để xem riêng trên máy.</span><button hidden id="restoreReport">Về báo cáo chung</button></div><div id="tools"></div>
+<div class="top"><div><div id="overline"></div><h1 id="title"></h1></div><div class="options"><button class="theme" id="theme" aria-label="Đổi màu giao diện"></button><button id="chooseExcel" class="primary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V3m-6 6 6-6 6 6M4 14v6h16v-6"/></svg>Nhập Excel</button><button id="saveReport" class="primary" title="Lưu báo cáo và bộ lọc trên trình duyệt này"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3zM8 3v6h8V3M7 21v-8h10v8"/></svg>Lưu</button><input hidden type="file" id="excelFile" accept=".xlsx,.xlsm,.xlsb"></div></div>
+<div class="fileBar"><div id="sync" role="status"></div><span id="fileStatus" role="status">Chọn file Loss Time (.xlsb, .xlsx, .xlsm) để xem riêng trên máy.</span><button hidden id="openSaved">Mở bản lưu</button><button hidden id="deleteSaved" title="Xóa bản lưu trên trình duyệt này">Xóa bản lưu</button><button hidden id="restoreReport">Về báo cáo chung</button></div><div id="tools"></div>
 <section id="metrics"></section>
 <div id="notice"></div>
 <div id="view"></div>
@@ -1936,12 +1942,16 @@ async function checkVersion(){
   }syncText()
  }catch{if(!localFile)syncText('Đang xem bản đã tải')}finally{checking=false}
 }
-setInterval(checkVersion,45000);document.addEventListener('visibilitychange',checkVersion);window.addEventListener('online',checkVersion);checkVersion();
+setInterval(checkVersion,45000);document.addEventListener('visibilitychange',checkVersion);window.addEventListener('online',checkVersion);
 
-function showReport(data,name){
+function showReport(data,name,view){
  loadReport(data);resetScope();
  localFile=name;
  week=latestWeek;kind='';F={};page=1;matched=[];cells=[];
+ if(view){
+  ({tab,week,kind,F,area,lineNo,periodMode,anchor,focused,sortCol,dir}=view);
+  history.replaceState(null,'','#'+tab);
+ }else rememberSaved(false);
  $('restoreReport').hidden=!name;
  $('fileStatus').textContent=name?name+' · '+events.length+' sự cố · Chỉ xem trên máy':defaultHint;
  render();syncText();
@@ -1955,7 +1965,7 @@ $('excelFile').onchange=async ev=>{
  const status=$('fileStatus');
  const fail=msg=>status.textContent=msg+' '+(localFile?'Vẫn xem '+localFile:'Vẫn xem báo cáo chung.');
  if(!/\.xls[bmx]$/i.test(file.name)||!file.size||file.size>50*1024*1024)return fail('Chọn file .xlsx, .xlsb hoặc .xlsm có dữ liệu, tối đa 50 MB.');
- loading=true;$('chooseExcel').disabled=$('restoreReport').disabled=true;
+ lockFiles(true);
  status.textContent='Đang đọc '+file.name+'…';
  let reader,timer;
  try{
@@ -1968,7 +1978,68 @@ $('excelFile').onchange=async ev=>{
   if(result.error)return fail(result.error);
   showReport(result.report,file.name);
  }catch{fail('Không thể mở Excel. Hãy tải lại trang và thử lại.')}
- finally{clearTimeout(timer);reader?.terminate();loading=false;$('chooseExcel').disabled=$('restoreReport').disabled=false}
+ finally{clearTimeout(timer);reader?.terminate();lockFiles(false)}
 };
+
+function savedReport(action,value){
+ return new Promise((resolve,reject)=>{
+  const request=indexedDB.open('LossTime-reports',1);
+  request.onupgradeneeded=()=>request.result.createObjectStore('reports');
+  request.onerror=()=>reject(request.error);
+  request.onsuccess=()=>{
+   const db=request.result;
+   const tx=db.transaction('reports',action==='get'?'readonly':'readwrite');
+   const store=tx.objectStore('reports');
+   const op=action==='put'?store.put(value,'current'):store[action]('current');
+   tx.oncomplete=()=>resolve(op.result);
+   tx.onabort=()=>reject(tx.error);
+   db.close();
+  };
+ });
+}
+const message=text=>{$('fileStatus').textContent=text};
+function savedButtons(available){
+ $('openSaved').hidden=$('deleteSaved').hidden=!available;
+}
+function lockFiles(busy){
+ loading=busy;
+ for(const id of ['chooseExcel','saveReport','openSaved','deleteSaved','restoreReport'])$(id).disabled=busy;
+}
+function rememberSaved(active){
+ try{localStorage.setItem('lt-show-saved',active?'1':'0')}catch{}
+}
+async function manageSaved(action){
+ if(loading)return;
+ lockFiles(true);
+ try{
+  const previous=await savedReport('get');
+  savedButtons(!!previous);
+  if(action==='save'){
+   const name=localFile||'Báo cáo chung · '+date(R.lastProd);
+   if(previous&&(previous.name!==name||previous.report.saved!==R.saved)&&!confirm('Thay bản lưu “'+previous.name+'” bằng “'+name+'” trên trình duyệt này?'))return;
+   const stamp=Date.now();
+   await savedReport('put',{report:R,name,stamp,view:{tab,week,kind,F,area,lineNo,periodMode,anchor,focused,sortCol,dir}});
+   savedButtons(true);rememberSaved(true);
+   message('Đã lưu trên trình duyệt này · '+timeLabel(stamp)+' · '+name);
+   return;
+  }
+  if(!previous)return;
+  if(action==='delete'){
+   if(!confirm('Xóa bản lưu “'+previous.name+'” khỏi trình duyệt này?'))return;
+   await savedReport('delete');rememberSaved(false);savedButtons(false);
+   message('Đã xóa bản lưu. Báo cáo đang xem vẫn mở.');
+   return;
+  }
+  if(action==='init'&&localStorage.getItem('lt-show-saved')!=='1')return;
+  showReport(previous.report,previous.name,previous.view);
+  message('Bản lưu trên máy · '+timeLabel(previous.stamp)+' · '+previous.name);
+ }catch{
+  if(action!=='init')message('Không thể truy cập bản lưu. Kiểm tra quyền lưu dữ liệu và dung lượng trình duyệt.');
+ }finally{lockFiles(false)}
+}
+$('saveReport').onclick=()=>manageSaved('save');
+$('openSaved').onclick=()=>manageSaved('open');
+$('deleteSaved').onclick=()=>manageSaved('delete');
+manageSaved('init').then(checkVersion);
 </script>
 </body></html>
