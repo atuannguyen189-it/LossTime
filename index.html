@@ -305,6 +305,17 @@ body.capture #publishReport{display:none}
  #view .filters.expanded>button{display:block}
  #view #phoneSort{margin:0 8px 8px;width:calc(100% - 16px)}
 }
+
+body:not(.capture) #saveReport{background:#ffcf71;color:#20190e;border-color:#ffcf71}
+#takePhoto{order:5}
+#photoDialog{width:min(960px,96vw);padding:15px}
+#photoDialog .flex{margin:10px 0;flex-wrap:wrap;gap:6px}
+#downloadPhoto{display:inline-flex;align-items:center;min-height:40px;padding:7px 12px;border-radius:8px;font-weight:700;color:#241a0a;background:#ffcf71;text-decoration:none}
+#photoStatus{margin-top:9px;color:var(--muted);font-size:14px}
+#photoPreview{display:block;width:100%;height:auto}
+body.capture #takePhoto{display:none}
+@media print{#takePhoto{display:none}}
+@media(max-width:740px){body:not(.capture) .top .options{grid-template-columns:.88fr 1.2fr .68fr 1.07fr}}
 </style>
 </head>
 <body>
@@ -314,14 +325,15 @@ body.capture #publishReport{display:none}
 
 </div></header>
 <main class="wrap">
-<div class="top"><div><div id="overline"></div><h1 id="title"></h1></div><div class="options"><button class="theme" id="theme" aria-label="Đổi màu giao diện"></button><button id="chooseExcel" class="primary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V3m-6 6 6-6 6 6M4 14v6h16v-6"/></svg>Nhập Excel</button><button id="saveReport" class="primary" title="Lưu báo cáo và bộ lọc trên trình duyệt này"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3zM8 3v6h8V3M7 21v-8h10v8"/></svg>Lưu máy</button><button id="publishReport" class="primary">Lưu chung</button><input hidden type="file" id="excelFile" accept=".xlsx,.xlsm,.xlsb"></div></div>
+<div class="top"><div><div id="overline"></div><h1 id="title"></h1></div><div class="options"><button class="theme" id="theme" aria-label="Đổi màu giao diện"></button><button id="chooseExcel" class="primary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V3m-6 6 6-6 6 6M4 14v6h16v-6"/></svg>Nhập Excel</button><button id="saveReport" class="primary" title="Lưu trên máy và đồng bộ báo cáo chung"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3zM8 3v6h8V3M7 21v-8h10v8"/></svg>Lưu</button><button id="takePhoto">Chụp ảnh</button><input hidden type="file" id="excelFile" accept=".xlsx,.xlsm,.xlsb"></div></div>
 <div class="fileBar"><div id="sync" role="status"></div><span id="fileStatus" role="status">Chọn file Loss Time (.xlsb, .xlsx, .xlsm) để xem riêng trên máy.</span><button hidden id="openSaved">Mở bản lưu</button><button hidden id="deleteSaved" title="Xóa bản lưu trên trình duyệt này">Xóa bản lưu</button><button hidden id="restoreReport">Về báo cáo chung</button></div><div id="tools"></div>
 <section id="metrics"></section>
 <div id="notice"></div>
 <div id="view"></div>
 <footer><span id="source"></span><span>H&amp;S TECH &nbsp; / &nbsp; LOSS TIME</span></footer>
 </main>
-<dialog id="cloudDialog"><form id="cloudForm"><h2>Lưu báo cáo chung</h2><p id="cloudInfo"></p><p>Mọi người có đường dẫn sẽ xem được toàn bộ báo cáo, kể cả chi tiết sự cố. Bộ lọc và file Excel gốc vẫn ở trên máy.</p><label>Mã cập nhật<input type="password" id="writeCode" autocomplete="off" required></label><p role="status" id="cloudError"></p><div class="flex"><button id="cancelCloud" type="button">Hủy</button><button id="confirmCloud" class="primary">Xác nhận lưu chung</button></div></form></dialog>
+<dialog id="cloudDialog"><form id="cloudForm"><h2>Lưu trên máy và Supabase</h2><p id="cloudInfo"></p><p>Mọi người có đường dẫn sẽ xem được toàn bộ báo cáo, kể cả chi tiết sự cố. Bộ lọc và file Excel gốc vẫn ở trên máy.</p><label>Mã cập nhật<input type="password" id="writeCode" autocomplete="off" required></label><p role="status" id="cloudError"></p><div class="flex"><button id="cancelCloud" type="button">Hủy</button><button id="confirmCloud" class="primary">Xác nhận lưu</button></div></form></dialog>
+<dialog id="photoDialog"><button class="close" id="closePhoto" aria-label="Đóng ảnh">×</button><h2>Ảnh báo cáo</h2><p role="status" id="photoStatus"></p><div class="flex"><button class="primary" id="sharePhoto">Chia sẻ</button><button id="copyPhoto">Sao chép ảnh</button><a id="downloadPhoto" download>Tải PNG</a></div><img id="photoPreview" alt="Xem trước ảnh báo cáo"></dialog>
 <dialog id="incident"><button data-act="close" aria-label="Đóng" class="close">×</button><div id="sheet"></div></dialog>
 <script id="snapshot" type="application/json">{"year":2026,"week":52,"cols":[[0,null,0,null,23,302,60.33666666666667,419098.4866666667,11.5,302,30.168333333333337,104774.62166666667,50,null,0,-50,145,729.8333333333333,20.000000000000007,-125,195,97.5,null,20.000000000000007,-175,0,null,null,63698,-100.6666666666667,-355299.82,63698,null,null,null,null],
 [15,294,9.003333333333332,39704.7,7,294,7.93,16319.939999999999,11,294,8.466666666666665,54762.39999999999,145,490,0,-145,75,245,65.00000000000009,-9.999999999999915,220,110,661.5,65.00000000000009,-154.99999999999991,39714,0,9.30000000000291,15701,-318.5000000000004,-300.4399999999987,55415,-318.5000000000004,0.5224394724755632,-291.1399999999958,0.4775605275244367],
@@ -2112,7 +2124,7 @@ async function cloudRequest(path,body){
  return res.json();
 }
 async function checkVersion(){
- if(loading||$('cloudDialog').open||document.hidden||checking||location.protocol==='file:')return;
+ if(loading||$('photoDialog').open||$('cloudDialog').open||document.hidden||checking||location.protocol==='file:')return;
  checking=true;
  try{
   const [meta]=await cloudRequest('lt_reports?select=revision&single=eq.true');
@@ -2123,9 +2135,9 @@ async function checkVersion(){
    if(loading||row.revision<=revision)return;
    shared={...row.report,version:'cloud-'+row.revision};revision=row.revision;
   }
-  if(localFile&&autoSaved&&revision>localBase&&shared.saved>=R.saved){
+  if(localFile&&autoSaved&&revision>=localBase&&(shared.saved>=R.saved||R.version?.startsWith('cloud-'))){
    autoSaved=false;
-   if(shared.saved===R.saved&&R.lastProd===shared.lastProd&&R.events.length===shared.events.length){
+   if(R.version===shared.version||shared.saved===R.saved&&R.lastProd===shared.lastProd&&R.events.length===shared.events.length){
     const view={tab,week,kind,F,area,lineNo,periodMode,anchor,focused,sortCol,dir};
     showReport(shared,'',view);
     message('Đã đồng bộ · '+R.events.length+' sự cố · Sản lượng đến '+date(R.lastProd));return;
@@ -2145,14 +2157,16 @@ async function checkVersion(){
 setInterval(checkVersion,45000);
 document.addEventListener('visibilitychange',checkVersion);
 window.addEventListener('online',checkVersion);
-$('publishReport').onclick=async()=>{
+$('saveReport').onclick=async()=>{
  if(loading)return;
  if(revision<0)await checkVersion();
- if(revision<0)return message('Chưa kết nối được. Vui lòng thử lại.');
- if(!localFile)return message('Hãy nhập Excel hoặc mở bản lưu trên máy trước khi lưu chung.');
+ if(revision<0)return message('Chưa lưu được vì mất kết nối Supabase. Vui lòng thử lại.');
+ if(R===shared||R.version==='cloud-'+revision){
+  await manageSaved('save');return;
+ }
  if(localBase>=0&&revision>localBase)return message('Đã có bản chung mới. Hãy xem lại rồi nhập file để lưu.');
  expectedRevision=revision;
- $('cloudInfo').textContent=(R.saved<shared.saved||R.lastProd<shared.lastProd?'Cảnh báo: file cũ hơn báo cáo chung. ':'')+localFile+' · '+R.events.length+' sự cố · Sản lượng đến '+date(R.lastProd);
+ $('cloudInfo').textContent=(R.saved<shared.saved||R.lastProd<shared.lastProd?'Cảnh báo: file cũ hơn báo cáo chung. ':'')+(localFile||'Báo cáo chung')+' · '+R.events.length+' sự cố · Sản lượng đến '+date(R.lastProd);
  $('cloudError').textContent='';
  $('cloudDialog').showModal();
 };
@@ -2163,10 +2177,17 @@ $('cloudForm').onsubmit=async ev=>{
  if(loading)return;
  lockFiles(true);$('confirmCloud').disabled=true;$('cloudError').textContent='Đang lưu…';
  try{
+  const view={tab,week,kind,F,area,lineNo,periodMode,anchor,focused,sortCol,dir};
+  const name=localFile||'Báo cáo chung · '+date(R.lastProd);
   const next=await cloudRequest('rpc/lt_publish',{p_key:$('writeCode').value.trim(),p_report:R,p_expected:expectedRevision});
   revision=next;shared={...R,version:'cloud-'+next};
-  $('cloudDialog').close();showReport(shared,'');
-  message('Đã lưu chung · '+timeLabel(Date.now())+' · '+R.events.length+' sự cố');
+  $('cloudDialog').close();showReport(shared,'',view);
+  try{
+   const stamp=Date.now();
+   await savedReport('put',{report:shared,name,stamp,base:next,view});
+   savedButtons(true);rememberSaved(true);
+   message('Đã lưu trên máy và Supabase · '+timeLabel(stamp)+' · '+R.events.length+' sự cố');
+  }catch{message('Đã lưu trên Supabase. Không thể lưu trên trình duyệt này.')}
  }catch(e){$('cloudError').textContent=e.message+' Hãy kiểm tra lại báo cáo chung.'}
  finally{$('writeCode').value='';lockFiles(false);$('confirmCloud').disabled=false}
 };
@@ -2232,7 +2253,7 @@ function savedButtons(available){
 }
 function lockFiles(busy){
  loading=busy;
- for(const id of ['publishReport','chooseExcel','saveReport','openSaved','deleteSaved','restoreReport'])$(id).disabled=busy;
+ for(const id of ['chooseExcel','saveReport','openSaved','deleteSaved','restoreReport'])$(id).disabled=busy;
 }
 function rememberSaved(active){
  try{localStorage.setItem('lt-show-saved',active?'1':'0')}catch{}
@@ -2249,7 +2270,7 @@ async function manageSaved(action){
    const stamp=Date.now();
    await savedReport('put',{report:R,name,stamp,base:localFile?localBase:revision,view:{tab,week,kind,F,area,lineNo,periodMode,anchor,focused,sortCol,dir}});
    savedButtons(true);rememberSaved(true);
-   message('Đã lưu trên trình duyệt này · '+timeLabel(stamp)+' · '+name);
+   message('Đã lưu trên máy · Dữ liệu chung đã đồng bộ · '+timeLabel(stamp));
    return;
   }
   if(!previous)return;
@@ -2267,9 +2288,103 @@ async function manageSaved(action){
   if(action!=='init')message('Không thể truy cập bản lưu. Kiểm tra quyền lưu dữ liệu và dung lượng trình duyệt.');
  }finally{lockFiles(false)}
 }
-$('saveReport').onclick=()=>manageSaved('save');
+
 $('openSaved').onclick=()=>manageSaved('open');
 $('deleteSaved').onclick=()=>manageSaved('delete');
 manageSaved('init').then(checkVersion);
+
+let picture=null,previewURL='',canvasLibrary;
+function loadCanvas(){
+ if(!canvasLibrary)canvasLibrary=new Promise((resolve,reject)=>{
+  const script=document.createElement('script');script.src='./html2canvas-pro.min.js';
+  script.onload=()=>resolve(window.html2canvas.default||window.html2canvas.html2canvas||window.html2canvas);
+  script.onerror=()=>{canvasLibrary=null;reject(Error('Tải ảnh thất bại'))};
+  document.head.append(script);
+ });
+ return canvasLibrary;
+}
+function preparePhoto(doc){
+ const main=doc.querySelector('main');
+ doc.body.classList.add('capture');
+ const style=doc.createElement('style');
+ style.textContent=`
+ body.capture{padding:0;margin:0}
+ body.capture main.wrap{width:1620px;max-width:none;padding:24px;background:var(--deep);margin:0}
+ body.capture header,.options,.fileBar,#tools,.phone,.caption,.filters,.pager,.bar button,dialog,footer{display:none!important}
+ body.capture .top{margin:0 0 16px}
+ body.capture .metric,body.capture .card{background:var(--panel);box-shadow:none;backdrop-filter:none}
+ body.capture .metric i,body.capture .metric:before,body.capture .metric:after{display:none}
+ .scroller,.incidentGrid{overflow:visible!important;max-height:none!important}
+ .eq td,.eq th,.matrix td,.matrix th{min-width:0!important;font-size:17px;padding:7px 5px;position:static!important}
+ .eq .label,.eq .remark{white-space:normal;max-width:240px}
+ .eq .zone{writing-mode:horizontal-tb;white-space:normal;width:83px}
+ .inc{table-layout:fixed;width:100%}
+ .inc td,.inc th,.inc .fixed,.inc .wide{min-width:0!important;max-width:none!important;position:static!important;white-space:normal!important;overflow-wrap:anywhere;padding:7px 4px;font-size:17px}
+ .photoInfo{font-size:20px;color:var(--orange);font-weight:700;padding:0 0 16px;overflow-wrap:anywhere}
+ .photoRecord{padding:15px;border-top:2px solid var(--grid);display:grid;grid-template-columns:repeat(5,1fr);gap:14px;font-size:18px;overflow-wrap:anywhere}
+ .photoRecord b{display:block;font-size:15px;color:var(--blue);margin-bottom:4px}
+ .photoRecord .long{grid-column:span 2}
+ `;
+ doc.head.append(style);
+ const plot=main.querySelector('.graph .plot');
+ if(plot){
+  const data=Array.from(plot.querySelectorAll('.mobileGraph button'));
+  const daily=data.map(b=>Array.from(b.querySelectorAll('span'),el=>el.textContent));
+  const peak=Math.max(1,...daily.flat().map(t=>Number(t.replaceAll(',',''))||0));
+  plot.innerHTML='<div style="display:flex;padding:12px;gap:7px">'+data.map((b,i)=>'<div style="flex:1;text-align:center"><div style="display:flex;justify-content:center;gap:7px;align-items:flex-end;height:130px">'+daily[i].map((v,j)=>'<div style="color:var(--'+(j?'orange':'blue')+');font-size:17px;font-weight:700">'+esc(v)+'<div style="margin:5px auto 8px;width:34px;background:currentColor;height:'+Math.max(2,90*Number(v.replaceAll(',',''))/peak)+'px"></div></div>').join('')+'</div><b>'+esc(b.querySelector('b').textContent)+'</b></div>').join('')+'</div>';
+ }
+ const info=doc.createElement('div');info.className='photoInfo';
+ const summary=tab==='detail'?[F.from&&'Từ '+date(F.from),F.to&&'đến '+date(F.to),F.shift&&'Ca '+F.shift,F.kind,F.bucket,F.type,F.model,F.q,F.wk&&'W'+F.wk,$('count').textContent]:[tab==='line'?kind:''];
+ info.textContent=['H&S TECH',...summary,'Excel '+timeLabel(R.saved)].filter(Boolean).join('   ·   ');
+ main.querySelector('.top').after(info);
+ if(tab==='detail'){
+  const items=matched.slice((page-1)*size,page*size),grid=doc.querySelector('.incidentGrid');
+  if(items.length&&items.length<=5){
+   grid.replaceChildren();
+   for(const e of items){
+    const block=doc.createElement('div');block.className='photoRecord';
+    block.innerHTML=record(e).map((v,i)=>'<div class="'+([12,13,18].includes(i)?'long':'')+'"><b>'+esc(columns[i])+'</b>'+esc(i===16||i===17?fmt(v,2):v||'—')+'</div>').join('');
+    grid.append(block);
+   }
+  }else if(items.length){
+   info.textContent+='   ·   Tóm tắt trang '+page;
+   for(const tr of grid.querySelectorAll('tr')){
+    Array.from(tr.cells).forEach((cell,i)=>{
+     const width={3:118,4:120,5:109,6:115,9:55,10:110,12:200,13:320,16:93,17:100,18:220}[i];
+     if(!width)cell.remove();else cell.style.width=width+'px';
+    });
+   }
+  }
+ }
+}
+$('takePhoto').onclick=async()=>{
+ const button=$('takePhoto');button.disabled=true;button.textContent='Đang chụp…';
+ try{
+  const capture=await loadCanvas();
+  const canvas=await capture(document.querySelector('main'),{windowWidth:1660,windowHeight:1200,scrollX:0,scrollY:0,scale:1,logging:false,onclone:preparePhoto});
+  if(canvas.height>7500||canvas.width<1000)throw Error('size');
+  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+  if(!blob||blob.size<5000)throw Error('image');
+  picture=new File([blob],'LossTime-'+tab+'-'+new Date().toISOString().slice(0,10)+'.png',{type:'image/png'});
+  previewURL=URL.createObjectURL(picture);$('photoPreview').src=previewURL;
+  $('downloadPhoto').href=previewURL;$('downloadPhoto').download=picture.name;
+  $('sharePhoto').hidden=!navigator.canShare?.({files:[picture]});
+  $('copyPhoto').hidden=!(navigator.clipboard?.write&&window.ClipboardItem);
+  $('photoStatus').textContent=tab==='detail'?'Ảnh gồm các sự cố trên trang đang xem.':'Kiểm tra ảnh trước khi chia sẻ.';
+  $('photoDialog').showModal();
+ }catch(e){console.error(e);message('Chưa tạo được ảnh. Thử tải lại trang hoặc lọc ít dòng hơn.')}
+ finally{button.disabled=false;button.textContent='Chụp ảnh'}
+};
+$('photoDialog').onclose=()=>{URL.revokeObjectURL(previewURL);picture=null;$('photoPreview').removeAttribute('src')};
+$('closePhoto').onclick=()=>$('photoDialog').close();
+$('sharePhoto').onclick=async()=>{
+ try{await navigator.share({files:[picture]})}catch(e){if(e.name!=='AbortError')$('photoStatus').textContent='Hãy tải PNG rồi đính kèm vào nhóm chat.'}
+};
+$('copyPhoto').onclick=async()=>{
+ try{await navigator.clipboard.write([new ClipboardItem({'image/png':picture})]);$('photoStatus').textContent='Đã sao chép ảnh. Mở nhóm chat rồi dán ảnh.'}
+ catch{$('photoStatus').textContent='Trình duyệt chặn sao chép. Hãy tải PNG.'}
+};
+
+
 </script>
 </body></html>
