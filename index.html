@@ -134,6 +134,63 @@ body.capture .metric{padding:12px 8px 19px}body.capture .bar{padding:11px 20px}b
 @media print{.annual{display:none}.options{margin-left:auto}.tool-label{display:none}.top h1{font-size:23px}.top{padding:0}}
 @page{size:A3 landscape;margin:8mm}
 @media print{:root{color-scheme:light;--ink:#14274d;--muted:#425a7f;--grid:#ced9ed;--panel:#fff;--deep:#f5f7fe;--control:#edf2fe;--blue:#0066ae;--orange:#ac4400;--green:#006f60;--violet:#5437b3;--accent:#8668ec;--tint:#eee9ff;--dim:#70849d;--bg:#fff} .theme,.metric i{display:none}header .head{padding:0}.graph svg{min-width:0}.bars button{min-height:28px}.eq td:not(.label,.remark){min-width:0}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}body{background:white}header nav,#tools,.filters,.pager,dialog,footer{display:none!important}.head{min-height:45px}.wrap{width:100%}.scroller,.card{overflow:visible;max-height:none}.top{margin:8px 0}#metrics{gap:9px;margin-bottom:8px}.metric{padding:6px 12px}.metric strong{font-size:20px}.panes{margin-bottom:8px}.graph svg{height:126px}.bars button{padding:6px}.bar{padding:6px 12px}th,td,.eq td{font-size:10px;padding:3px 5px}.inc{table-layout:fixed}.inc td,.inc th,.inc .fixed,.inc .fixed:nth-child(4),.inc .wide{min-width:0;position:static;font-size:8px;padding:3px;white-space:normal;overflow-wrap:anywhere}.inc :is(th,td):is(:nth-child(13),:nth-child(14),:nth-child(19)){width:10%}tr{break-inside:avoid}thead{position:static}}
+
+[hidden]{display:none!important}
+@media screen{
+:root:not(.light){--ink:#f6f6f6;--muted:#ccc;--dim:#aaa;--grid:#484848;--panel:#292929;--deep:#191919;--control:#343434;--hover:#444;--blue:#86caff;--orange:#ffcf71;--green:#53e2b4;--violet:#ffda8f;--accent:#ffcf71;--tint:#463d28;--bg:radial-gradient(ellipse at top right,#38546a,transparent 47%),linear-gradient(135deg,#05131e,#192f40 50%,#06121d);--glass:#292929;--shadow:0 4px 12px #0003;--pane:#1e1e1e;--edge:#505050;--active:#383838;--cyan:#34e5f1;--purple:#ffcf71}
+body:not(.capture) main.wrap{width:calc(100% - 24px);padding-top:10px}
+body:not(.capture) .top,.fileBar,body:not(.capture) #tools{background:var(--panel);border-radius:12px;margin:0 0 12px;padding:11px 15px;gap:10px}
+.fileBar{display:flex;align-items:center;flex-wrap:wrap;background:var(--pane);border:1px solid var(--edge);font-size:14px;color:var(--muted)}
+#fileStatus{overflow-wrap:anywhere;flex:1 1 210px}
+.fileBar #sync{display:flex;gap:12px;align-items:center;padding:0;border:none;box-shadow:none;background:none;font-size:14px;flex-wrap:wrap}
+.fileBar #sync b{font-size:14px}
+body:not(.capture) :is(button,select,input,.week){border-radius:8px;font-size:15px;min-height:38px}
+body:not(.capture) .week button{font-size:25px}
+body:not(.capture) #tools>*{font-size:15px;min-height:40px}
+body:not(.capture) :is(nav button.on,button.primary,#chooseExcel){background:#ffcf71;border-color:#ffda91;color:#211909;box-shadow:none}
+body:not(.capture) .head nav button.on svg{color:inherit;background:none;border:none}
+#chooseExcel{order:3;gap:8px;font-weight:700}
+body:not(.capture) .options{gap:8px;flex-wrap:wrap}
+body:not(.capture) :is(.card,.metric){border-radius:13px}
+body:not(.capture) .metric{text-align:left;padding:16px;background:linear-gradient(145deg,var(--control),var(--panel));border-top:2px solid var(--green)}
+body:not(.capture) .metric:nth-child(2){border-top-color:var(--blue)}
+body:not(.capture) .metric:nth-child(3){border-top-color:var(--orange)}
+body:not(.capture) .metric:nth-child(4){border-top-color:#ff9184}
+body:not(.capture) .metric :is(i),body:not(.capture) .metric:before,body:not(.capture) .metric:after{display:none}
+body:not(.capture) .metric span{font-size:16px;color:var(--muted)}
+body:not(.capture) .metric small{font-size:14px}
+body:not(.capture) h2{border-left:3px solid #ffcf71;padding-left:10px}
+body:not(.capture) #overline{color:var(--orange);font-size:13px}
+body:not(.capture) .bar{padding:13px 16px}
+body:not(.capture) #metrics{gap:12px;margin-bottom:12px}
+body.capture :is(#fileStatus,#chooseExcel){display:none} body.capture .fileBar{border:none;padding:0;background:none}
+}
+@media screen and (min-width:1200px){
+ body:not(.capture){padding-left:236px}
+ body:not(.capture) header{position:fixed;inset:10px auto 10px 6px;width:228px;overflow:auto;border-radius:13px;background:var(--pane);border:1px solid var(--edge)}
+ body:not(.capture) .wrap.head,body:not(.capture) .head nav{flex-direction:column;align-items:stretch}
+ body:not(.capture) .wrap.head{min-height:100%;padding:20px 10px;gap:8px;justify-content:flex-start}
+ body:not(.capture) .head nav button{justify-content:flex-start;min-height:46px;font-size:15px;padding:8px;gap:8px;background-color:var(--control)}
+ body:not(.capture) .head nav button.on{background:#ffcf71}
+ body:not(.capture) .logo{background:none;box-shadow:none;border:none;margin:0 0 14px;padding:8px;justify-content:flex-start}
+ body:not(.capture) .menuLabel{display:none}
+ body:not(.capture) .side-info{display:block;margin-top:auto;text-align:center;color:var(--muted);padding:14px}
+ body:not(.capture) .head nav svg{width:22px;height:22px;padding:0;border:none;background:none}
+}
+@media print{#chooseExcel,.fileBar{display:none!important}}
+#tools .scope,.scope label,.periods{display:flex;align-items:center;gap:8px}
+#tools .scope{flex-wrap:wrap;width:100%;border-bottom:1px solid var(--grid);padding-bottom:10px;gap:12px}
+.scope label{font-weight:600;color:var(--muted)}
+.scope select{max-width:210px}
+.periods{padding:3px;border-radius:10px;background:var(--deep);gap:2px}
+.periods button{background:transparent;border:none;box-shadow:none;padding:6px 12px}
+.periods button[aria-pressed=true]{background:#ffcf71;color:#241b09}
+.lossBar{min-width:180px;width:32%}
+.lossBar div{display:inline-block;width:calc(100% - 105px);background:var(--grid);border-radius:6px;overflow:hidden}
+.lossBar i{display:block;background:var(--cyan);height:9px}
+.lossBar b{display:inline-block;text-align:right;width:100px}
+@media(max-width:680px){.scope label,.scope select,.periods,.periods button{flex:auto}.scope label{justify-content:space-between}.scope select{max-width:170px}.periods button{padding-inline:5px}}
+body.capture .scope{display:none!important}
 </style>
 </head>
 <body>
@@ -143,7 +200,8 @@ body.capture .metric{padding:12px 8px 19px}body.capture .bar{padding:11px 20px}b
 
 </div></header>
 <main class="wrap">
-<div class="top"><div><div id="overline"></div><h1 id="title"></h1></div><div class="options"><button class="theme" id="theme" aria-label="Đổi màu giao diện"></button><div id="sync" role="status"></div></div></div><div id="tools"></div>
+<div class="top"><div><div id="overline"></div><h1 id="title"></h1></div><div class="options"><button class="theme" id="theme" aria-label="Đổi màu giao diện"></button><button id="chooseExcel" class="primary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V3m-6 6 6-6 6 6M4 14v6h16v-6"/></svg>Nhập Excel</button><input hidden type="file" id="excelFile" accept=".xlsx,.xlsm,.xlsb"></div></div>
+<div class="fileBar"><div id="sync" role="status"></div><span id="fileStatus" role="status">Chọn file Loss Time (.xlsb, .xlsx, .xlsm) để xem riêng trên máy.</span><button hidden id="restoreReport">Về báo cáo chung</button></div><div id="tools"></div>
 <section id="metrics"></section>
 <div id="notice"></div>
 <div id="view"></div>
@@ -1551,16 +1609,23 @@ body.capture .metric{padding:12px 8px 19px}body.capture .bar{padding:11px 20px}b
 [3518.208333333331,567.5,17.500000000000057,54.99999999999997,0,34.99999999999996,20.000000000000007,0,0,0,0,0,0,0,0],
 [18172.541666666664,1270.3333333333333,482.1666666666665,425.00000000000006,260,79.99999999999996,20.000000000000007,65.00000000000009,0,0,65.00000000000009,0,0,0,0]],"saved":"2026-12-24T01:52:04.862Z","version":"df36c7a84c67b2c75d35"}</script>
 <script>'use strict';
-const $=id=>document.getElementById(id), R=JSON.parse($('snapshot').textContent),Y=R.year;
+const $=id=>document.getElementById(id), published=JSON.parse($('snapshot').textContent);
+let allEvents,R,Y,latestWeek,maxWeek,events,dateKey,weekOptions,localFile='',loading=false;
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=(v,p=0)=>v==null||!Number.isFinite(v)?'—':(Math.abs(v)<1e-8?0:v+Math.sign(v)*1e-8).toLocaleString('en-US',{minimumFractionDigits:p,maximumFractionDigits:p});
 const pad=n=>String(n).padStart(2,'0'),date=d=>d.split('-').reverse().join('/'),short=d=>date(d).slice(0,5),month=d=>Number(d.slice(5,7));
 const dayMs=86400000,day=(d,n)=>new Date(Date.parse(d)+n*dayMs).toISOString().slice(0,10),first=y=>day(y+'-01-01',-((new Date(y+'-01-01').getUTCDay()+6)%7));
 const wk=d=>Math.floor((Date.parse(d)-Date.parse(first(Number(d.slice(0,4)))))/(7*dayMs))+1,start=w=>day(first(Y),(w-1)*7);
 const sum=(a,fn)=>a.reduce((s,r)=>s+(fn(r)||0),0),avg=a=>a.length?a.reduce((s,v)=>s+v,0)/a.length:null,positive=a=>avg(a.filter(n=>n>0));
-const latestWeek=Math.max(wk(R.lastProd),wk(R.lastEvent)),maxWeek=wk(Y+'-12-31'),labels=['AUTO 1','AUTO 2','AUTO 3','AUTO 4','AUTO 5','SMALL MATERIAL','OTHER'];
-const events=R.events.map(r=>({r,dt:r[1],w:wk(r[1]),shift:r[7],line:r[3].trim().toUpperCase(),kind:r[8],loss:r[15],bucket:labels.includes(r[3].trim().toUpperCase())?r[3].trim().toUpperCase():'OTHER'}));
-const dateKey='lt-view-'+Y,weekOptions=Array.from({length:maxWeek},(_,i)=>maxWeek-i);
+const labels=['AUTO 1','AUTO 2','AUTO 3','AUTO 4','AUTO 5','SMALL MATERIAL','OTHER'];
+function loadReport(data){
+ R=data;Y=R.year;
+latestWeek=Math.max(wk(R.lastProd),wk(R.lastEvent)),maxWeek=wk(Y+'-12-31');
+
+events=allEvents=R.events.map(r=>({r,dt:r[1],w:wk(r[1]),shift:r[7],line:r[3].trim().toUpperCase(),kind:r[8],loss:r[15],bucket:labels.includes(r[3].trim().toUpperCase())?r[3].trim().toUpperCase():'OTHER'}));
+dateKey='lt-view-'+Y,weekOptions=Array.from({length:maxWeek},(_,i)=>maxWeek-i);
+}
+loadReport(published);
 let tab='line',week=latestWeek,kind='',F={},page=1,sortCol=3,dir=-1,matched=[],cells=[],size=35;
 try{const st=JSON.parse(sessionStorage.getItem(dateKey));if(st&&st.version===R.version){week=st.week;kind=st.kind;F=st.F}if(['line','eqm','detail'].includes(st?.tab))tab=st.tab}catch{}
 if(['line','eqm','detail'].includes(location.hash.slice(1)))tab=location.hash.slice(1);
@@ -1571,28 +1636,110 @@ const btn=(a,t,other='')=>'<button data-act="'+a+'" '+other+'>'+t+'</button>';
 function appearance(light){
  document.documentElement.classList.toggle('light',light);
  $('theme').textContent=light?'☾  Tối':'☀  Sáng';
- try{localStorage.setItem('lt-color',light?'light':'dark')}catch{}
+ try{localStorage.setItem('lt-color-v2',light?'light':'dark')}catch{}
 }
-let light=true;
-try{light=localStorage.getItem('lt-color')!=='dark'}catch{}
+let light=false;
+try{light=localStorage.getItem('lt-color-v2')==='light'}catch{}
 appearance(light);
 $('theme').onclick=()=>appearance(!document.documentElement.classList.contains('light'));
 const badgeIcons=['M12 3a9 9 0 1 0 .01 0M12 7v5l4 2','M4 5h16v15H4zM4 10h16M8 3v4m8-4v4M8 14h2m4 0h2','M2 12h5l3-8 4 16 3-8h5','M4 20V10h3v10zM11 20V4h3v16zM18 20V7h3v13z'];
 let badge=0;
 const card=(title,n,unit,desc,cl='')=>'<div class="metric"><i><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+badgeIcons[badge++%4]+'"/></svg></i><span>'+title+'</span><strong class="'+cl+'">'+n+' <em>'+unit+'</em></strong><small>'+desc+'</small></div>';
 const timeLabel=s=>new Date(s).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit',year:'numeric'});
-function syncText(msg=''){ $('sync').innerHTML='<b class="'+(msg?'offline':'')+'"><i></i>'+esc(msg||'Đã cập nhật')+'</b>Excel · '+timeLabel(R.saved)}
-function persist(){try{sessionStorage.setItem(dateKey,JSON.stringify({tab,week,kind,F,version:R.version}))}catch{}}
+function syncText(msg=''){ $('sync').innerHTML='<b class="'+(msg?'offline':'')+'"><i></i>'+esc(msg||(localFile?'Excel trên máy':'Báo cáo chung'))+'</b>Excel · '+timeLabel(R.saved)}
+function persist(){if(localFile)return;try{sessionStorage.setItem(dateKey,JSON.stringify({tab,week,kind,F,version:R.version,area,lineNo,periodMode,anchor,focused}))}catch{}}
+let area='',lineNo='',periodMode='week',anchor=R.lastEvent,focused=false;
+const latestDate=()=>R.lastEvent>R.lastProd?R.lastEvent:R.lastProd;
+function resetScope(){
+ area=lineNo=kind='';periodMode='week';week=latestWeek;anchor=latestDate();focused=false;F={};
+}
+function range(){
+ const m=anchor.slice(0,7);
+ return {day:[anchor,anchor],week:[start(week),day(start(week),6)],month:[m+'-01',monthEnd(m)],year:[Y+'-01-01',Y+'-12-31']}[periodMode];
+}
+function scopeTools(){
+ const areas=distinct(allEvents.map(e=>e.r[2]));
+ const lines=distinct(allEvents.filter(e=>!area||e.r[2]===area).map(e=>e.line));
+ const select=(id,label,values,v)=>'<label>'+label+'<select id="'+id+'"><option value="">Tất cả</option>'+opts(values,v)+'</select></label>';
+ const modes={day:'Ngày',week:'Tuần',month:'Tháng',year:'Năm'};
+ const buttons=Object.entries(modes).map(([k,t])=>'<button data-mode="'+k+'" aria-pressed="'+(periodMode===k&&(tab!=='detail'||focused))+'">'+t+'</button>').join('');
+ const pick=periodMode==='day'?'<input aria-label="Ngày" id="pickDate" type="date" min="'+Y+'-01-01" max="'+Y+'-12-31" value="'+anchor+'">':periodMode==='month'?'<select id="pickMonth" aria-label="Tháng">'+opts(Array.from({length:12},(_,i)=>pad(i+1)),anchor.slice(5,7),m=>'Tháng '+m+' / '+Y)+'</select>':periodMode==='year'?'<select aria-label="Năm"><option>'+Y+'</option></select>':'';
+ return '<div class="scope"><div class="periods">'+buttons+'</div>'+pick+select('area','Khu vực',areas,area)+select('lineNo','Line',lines,lineNo)+'<button id="resetScope">Đặt lại</button></div>';
+}
+function applyPeriod(){
+ focused=true;
+ if(periodMode==='week'){
+  if(wk(anchor)!==week)anchor=[Y+'-01-01',start(week)].sort().pop();
+ }else week=wk(anchor);
+ const [from,to]=range();F={...F,from,to,wk:''};
+}
+document.addEventListener('click',ev=>{
+ const mode=ev.target.dataset.mode;
+ if(mode){periodMode=mode;applyPeriod();render()}
+ if(ev.target.id==='resetScope'){resetScope();render()}
+});
+document.addEventListener('change',ev=>{
+ const {id,value}=ev.target;
+ if(id==='area'||id==='lineNo'){
+  if(id==='area'){area=value;lineNo=''}else lineNo=value;
+  F={...F,line:'',bucket:'',model:'',type:'',kind:''};kind='';render();
+ }
+ if(id==='pickDate'||id==='pickMonth'){
+  if(!value||!ev.target.validity.valid)return;
+  anchor=id==='pickDate'?value:Y+'-'+value+'-01';applyPeriod();render();
+ }
+});
+function scopedView(){
+ const [from,to]=range(),eq=tab==='eqm';
+ const rows=events.filter(e=>e.dt>=from&&e.dt<=to&&(eq?e.kind.toUpperCase()==='EQM':!kind||e.kind===kind));
+ const total=a=>sum(a,e=>e.loss),shift=(a,s)=>a.filter(e=>e.shift===s);
+ const scope={from,to,kind:eq?'EQM':kind};
+ let extra='';
+ cells=[];
+ if(periodMode==='week'&&!area&&!lineNo&&!eq){
+  lineView(days());extra=$('view').innerHTML;badge=0;
+ }
+ const viewId=cells.push(scope)-1;
+ if(eq){
+  $('title').textContent='Loss Time EQM';
+  $('notice').innerHTML='<div class="notice">'+(area||lineNo?'Sản lượng chỉ có theo ca. Không đủ dữ liệu để tính hiệu suất riêng cho khu vực hoặc line.':'Chọn Tuần để xem bảng hiệu suất EQM đầy đủ.')+'</div>';
+ }
+ $('metrics').innerHTML=card(eq?'Loss Time EQM':'Tổng Loss Time',fmt(total(rows),2),'phút',rows.length+' sự cố')+['A','C'].map((s,i)=>{const a=shift(rows,s);return card('Ca '+s,fmt(total(a),2),'phút',a.length+' sự cố',i?'orange':'blue')}).join('')+card('Line phát sinh',distinct(rows.map(e=>e.line)).length,'line',distinct(rows.map(e=>e.r[2])).length+' khu vực');
+ const groups=new Map();
+ for(const e of rows){
+  const k=JSON.stringify([e.r[2],e.line]);
+  if(!groups.has(k))groups.set(k,[]);
+  groups.get(k).push(e);
+ }
+ const sorted=[...groups.values()].sort((a,b)=>total(b)-total(a)),max=Math.max(1,total(sorted[0]||[]));
+ const body=sorted.map(a=>{
+  const e=a[0],id=cells.push({...scope,area:e.r[2],line:e.line})-1;
+  return '<tr><td class="left">'+esc(e.r[2]||'Chưa ghi')+'</td><td class="left"><button data-cell="'+id+'">'+esc(e.line)+'</button></td><td>'+a.length+'</td>'+['A','C'].map(s=>'<td>'+fmt(total(shift(a,s)),2)+'</td>').join('')+'<td class="lossBar"><div><i style="width:'+100*total(a)/max+'%"></i></div><b>'+fmt(total(a),2)+'</b></td></tr>';
+ }).join('');
+ $('view').innerHTML='<section class="card"><div class="bar"><h2>Loss Time theo khu vực và line</h2><button data-cell="'+viewId+'">Xem sự cố</button></div><div class="scroller"><table><thead><tr><th>Khu vực</th><th>Line</th><th>Sự cố</th><th>Ca A (phút)</th><th>Ca C (phút)</th><th>Tổng (phút)</th></tr></thead><tbody>'+(body||'<tr><td colspan="6">Không có sự cố trong kỳ đã chọn.</td></tr>')+'</tbody></table></div></section>'+(extra?'<div style="height:14px"></div>'+extra:'');
+}
+
+anchor=latestDate();if(wk(anchor)!==week)anchor=[Y+"-01-01",start(week)].sort().pop();
+try{
+ const st=JSON.parse(sessionStorage.getItem(dateKey));
+ if(st?.version===R.version&&['day','week','month','year'].includes(st.periodMode)&&/^\d{4}-\d{2}-\d{2}$/.test(st.anchor)){
+  ({area,lineNo,periodMode,anchor,focused}=st);
+ }
+}catch{}
 function render(){
+ events=allEvents.filter(e=>(!area||area===e.r[2])&&(!lineNo||lineNo===e.line));
  badge=0;persist();document.querySelectorAll('nav button').forEach(b=>{b.classList.toggle('on',b.dataset.tab===tab);b.setAttribute('aria-pressed',b.dataset.tab===tab)});
  const ds=days(),title={line:'Thống kê Loss Time theo line',eqm:'Phân tích hiệu suất EQM',detail:'Chi tiết sự cố Stop Line'};
  $('title').textContent=title[tab];
  document.body.dataset.report=tab;
  $('overline').textContent=tab==='detail'?'DATA  /  '+Y+'     ·     SỰ CỐ MỚI NHẤT '+date(R.lastEvent):'TUẦN '+week+'    /    '+short(ds[0])+' – '+date(ds[6]);
+ const [lo,hi]=range();
+ if(tab!=='detail')$('overline').textContent=(periodMode==='week'?'TUẦN '+week+' · ':'')+date(lo)+(lo===hi?'':' – '+date(hi));
+ $('overline').textContent+=[area,lineNo].filter(Boolean).map(s=>' · '+s).join('');
  const nav='<div class="week">'+btn('prev','‹','aria-label="Tuần trước" '+(week<=1?'disabled':''))+'<select id="week" aria-label="Tuần">'+opts(weekOptions,week,w=>'Tuần '+pad(w))+'</select>'+btn('next','›','aria-label="Tuần sau" '+(week>=maxWeek?'disabled':''))+'</div>';
- $('tools').innerHTML='<span class="tool-label">'+(tab==='detail'?'Dữ liệu sự cố':'Kỳ báo cáo')+'</span>'+(tab==='line'?'<select aria-label="Phân loại" id="kind"><option value="">Tất cả phân loại</option>'+opts(distinct(events.map(e=>e.kind)),kind)+'</select>':'')+(tab==='detail'?btn('csv','Tải CSV','class="primary"'):nav+btn('recent','Mới nhất','class="primary"'))+'<span class="space"></span>'+btn('print','In / PDF');
+ $('tools').innerHTML=scopeTools()+'<span class="tool-label">'+(tab==='detail'?'Dữ liệu sự cố':'Kỳ báo cáo')+'</span>'+(tab==='line'?'<select aria-label="Phân loại" id="kind"><option value="">Tất cả phân loại</option>'+opts(distinct(allEvents.map(e=>e.kind)),kind)+'</select>':'')+(periodMode==='week'?nav:'')+(tab==='detail'?btn('csv','Tải CSV','class="primary"'):'')+(btn('recent','Mới nhất','class="primary"'))+'<span class="space"></span>'+btn('print','In / PDF');
  $('source').textContent='Nguồn Excel · '+({line:'Wost Week và Data',eqm:'EQM, Nhập và Data',detail:'Data · '+events.length+' dòng gốc'})[tab]+'   ·   Sản lượng đến '+date(R.lastProd)+'   ·   Sự cố đến '+date(R.lastEvent);
- $('notice').innerHTML='';if(tab==='line')lineView(ds);if(tab==='eqm')eqmView(ds);if(tab==='detail')detailView();
+ $('notice').innerHTML='';if(tab==='detail')detailView();else if(!document.body.classList.contains('capture')&&(periodMode!=='week'||area||lineNo||(tab==='line'&&focused)))scopedView();else if(tab==='line')lineView(ds);else eqmView(ds);
 }
 function graph(ds,vals){
  const hi=Math.max(0,...vals.flat()),step=hi>0?Math.max(1,Math.ceil(hi/4)):5,top=step*4;
@@ -1722,13 +1869,13 @@ function detailView(){
  const filter=(k,l,a,fn=x=>x)=>'<label>'+l+'<select data-f="'+k+'"><option value="">Tất cả</option>'+opts(a,F[k],fn)+'</select></label>';
  let html='<section class="card"><div class="filters"><label class="search">Tìm sự cố<input data-f="q" type="search" placeholder="Mã, tên lỗi, người phụ trách…" value="'+esc(F.q)+'"></label>';
  html+=['from','to'].map((k,i)=>'<label>'+(i?'Đến ngày':'Từ ngày')+'<input type="date" data-f="'+k+'" value="'+esc(F[k])+'"></label>').join('');
- html+=filter('wk','Tuần',weekOptions,v=>'W'+v)+filter('shift','Ca',['A','C'])+filter('kind','Phân loại',distinct(events.map(e=>e.kind)))+filter('bucket','Nhóm line',labels)+filter('line','Line',distinct(events.map(e=>e.line)))+filter('model','Model',distinct(events.map(e=>e.r[4])))+filter('type','Auto/Manu',distinct(events.map(e=>e.r[22])))+btn('clear','Xóa lọc')+'</div>';
+ html+=filter('wk','Tuần',weekOptions,v=>'W'+v)+filter('shift','Ca',['A','C'])+filter('kind','Phân loại',distinct(events.map(e=>e.kind)))+filter('bucket','Nhóm line',labels)+filter('model','Model',distinct(events.map(e=>e.r[4])))+filter('type','Auto/Manu',distinct(events.map(e=>e.r[22])))+btn('clear','Xóa lọc')+'</div>';
  $('view').innerHTML=html+'<div class="caption"><span id="count"></span><span>Chọn dòng để xem toàn bộ 25 cột · Kéo ngang để xem thêm</span></div><div class="scroller incidentGrid" id="scroll"><table class="inc" id="inc"></table></div><div class="pager" id="pager"></div></section>';
  updateList()
 }
 function updateList(){
  const q=norm(F.q||'').trim();
- matched=events.filter(e=>(!F.from||e.dt>=F.from)&&(!F.to||e.dt<=F.to)&&(!F.wk||e.w===Number(F.wk))&&(!F.shift||e.shift===F.shift)&&(!F.kind||e.kind===F.kind)&&(!F.bucket||e.bucket===F.bucket)&&(!F.line||e.line===F.line)&&(!F.model||e.r[4]===F.model)&&(!F.type||e.r[22]===F.type)&&(!q||norm(record(e).join(' ')).includes(q)));
+ matched=events.filter(e=>(!F.from||e.dt>=F.from)&&(!F.to||e.dt<=F.to)&&(!F.wk||e.w===Number(F.wk))&&(!F.shift||e.shift===F.shift)&&(!F.kind||e.kind===F.kind||F.kind==='EQM'&&e.kind.toUpperCase()==='EQM')&&(!F.bucket||e.bucket===F.bucket)&&(F.area==null||e.r[2]===F.area)&&(!F.line||e.line===F.line)&&(!F.model||e.r[4]===F.model)&&(!F.type||e.r[22]===F.type)&&(!q||norm(record(e).join(' ')).includes(q)));
  const s=e=>sortCol===3?e.dt:sortCol===2?e.w:record(e)[sortCol];
  matched.sort((a,b)=>{const x=s(a),y=s(b);return dir*(typeof x==='number'&&typeof y==='number'?x-y:String(x).localeCompare(String(y),'vi',{numeric:true}))||b.r[23]-a.r[23]});
  const totalTime=sum(matched,e=>e.r[14]),loss=sum(matched,e=>e.loss),ln=distinct(matched.map(e=>e.line)).length;
@@ -1752,7 +1899,9 @@ function csv(){
  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',text],{type:'text/csv;charset=utf-8'}));a.download='Stop-Line-'+Y+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
 }
 function openTab(t){tab=t;history.replaceState(null,'','#'+tab);render();window.scrollTo(0,0)}
-function jump(filters){F=filters;sortCol=3;dir=-1;openTab('detail')}
+function jump(filters){
+ if(filters.area!=null){area=filters.area;lineNo=filters.line;delete filters.area;delete filters.line}
+ F=filters;sortCol=3;dir=-1;openTab('detail')}
 document.addEventListener('click',ev=>{
  const e=ev.target.closest('[data-tab],[data-act],[data-day],[data-cell],[data-sort],[data-row]');if(!e)return;
  const d=e.dataset;
@@ -1762,30 +1911,64 @@ document.addEventListener('click',ev=>{
  if(d.row!=null)return incident(+d.row);
  if(d.sort!=null){dir=sortCol===+d.sort?-dir:1;sortCol=+d.sort;updateList();return}
  switch(d.act){
-  case 'next':week++;break;case 'prev':week--;break;case 'recent':week=latestWeek;break;
+  case 'next':week++;applyPeriod();break;case 'prev':week--;applyPeriod();break;case 'recent':anchor=tab==='detail'?R.lastEvent:latestDate();week=wk(anchor);applyPeriod();break;
   case 'print':return window.print();case 'close':return $('incident').close();
-  case 'clear':return jump({});case 'csv':return csv();
+  case 'clear':resetScope();return jump({});case 'csv':return csv();
   case 'first':page=1;return rows();case 'back':page--;return rows();case 'more':page++;return rows();case 'last':page=Math.max(1,Math.ceil(matched.length/size));return rows();
   default:return;
  }render()
 });
-document.addEventListener('input',e=>{if(e.target.dataset.f){F[e.target.dataset.f]=e.target.value;updateList()}});
-document.addEventListener('change',e=>{if(e.target.id==='week'){week=+e.target.value;render()}if(e.target.id==='kind'){kind=e.target.value;render()}});
+document.addEventListener('input',e=>{if(e.target.dataset.f){if(['from','to','wk'].includes(e.target.dataset.f)){focused=false;document.querySelectorAll('.periods button').forEach(b=>b.setAttribute('aria-pressed','false'))}F[e.target.dataset.f]=e.target.value;updateList()}});
+document.addEventListener('change',e=>{if(e.target.id==='week'){week=+e.target.value;applyPeriod();render()}if(e.target.id==='kind'){kind=e.target.value;render()}});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.row!=null)incident(+e.target.dataset.row)});
 let printedSize=0;window.addEventListener('beforeprint',()=>{if(tab==='detail'&&!printedSize){printedSize=size;size=Math.max(1,matched.length);page=1;rows()}});
 window.addEventListener('afterprint',()=>{if(printedSize){size=printedSize;printedSize=0;rows()}});
 syncText();render();
 let checking=false;
 async function checkVersion(){
- if(document.hidden||location.protocol==='file:'||checking)return;checking=true;
+ if(localFile||loading||document.hidden||location.protocol==='file:'||checking)return;checking=true;
  try{const r=await fetch('./version.json?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(12000)});
   if(!r.ok)throw Error();const m=await r.json();
+  if(localFile||loading)return;
   if(m.version!==R.version&&m.saved>=R.saved&&/^[a-f0-9]{20}$/.test(m.version)){
    if($('incident').open||document.activeElement?.matches('input,select')){syncText('Có bản cập nhật mới');return}
    const u=new URL(location.href);if(u.searchParams.get('v')!==m.version){u.searchParams.set('v',m.version);location.replace(u.href);return}
   }syncText()
- }catch{syncText('Đang xem bản đã tải')}finally{checking=false}
+ }catch{if(!localFile)syncText('Đang xem bản đã tải')}finally{checking=false}
 }
 setInterval(checkVersion,45000);document.addEventListener('visibilitychange',checkVersion);window.addEventListener('online',checkVersion);checkVersion();
+
+function showReport(data,name){
+ loadReport(data);resetScope();
+ localFile=name;
+ week=latestWeek;kind='';F={};page=1;matched=[];cells=[];
+ $('restoreReport').hidden=!name;
+ $('fileStatus').textContent=name?name+' · '+events.length+' sự cố · Chỉ xem trên máy':defaultHint;
+ render();syncText();
+}
+const defaultHint=$('fileStatus').textContent;
+$('restoreReport').onclick=()=>{showReport(published,'');checkVersion()};
+$('chooseExcel').onclick=()=>$('excelFile').click();
+$('excelFile').onchange=async ev=>{
+ const file=ev.target.files[0];ev.target.value='';
+ if(!file||loading)return;
+ const status=$('fileStatus');
+ const fail=msg=>status.textContent=msg+' '+(localFile?'Vẫn xem '+localFile:'Vẫn xem báo cáo chung.');
+ if(!/\.xls[bmx]$/i.test(file.name)||!file.size||file.size>50*1024*1024)return fail('Chọn file .xlsx, .xlsb hoặc .xlsm có dữ liệu, tối đa 50 MB.');
+ loading=true;$('chooseExcel').disabled=$('restoreReport').disabled=true;
+ status.textContent='Đang đọc '+file.name+'…';
+ let reader,timer;
+ try{
+  const result=await new Promise((resolve,reject)=>{
+   reader=new Worker('./import-worker.js');
+   reader.onmessage=e=>resolve(e.data);
+   reader.onerror=reject;timer=setTimeout(reject,45000);
+   reader.postMessage(file);
+  });
+  if(result.error)return fail(result.error);
+  showReport(result.report,file.name);
+ }catch{fail('Không thể mở Excel. Hãy tải lại trang và thử lại.')}
+ finally{clearTimeout(timer);reader?.terminate();loading=false;$('chooseExcel').disabled=$('restoreReport').disabled=false}
+};
 </script>
 </body></html>
