@@ -197,6 +197,17 @@ body:not(.capture) #chooseExcel{background:var(--control);color:var(--ink);borde
 body.capture :is(#saveReport,#openSaved,#deleteSaved){display:none}
 @media print{#saveReport{display:none!important}}
 @media(max-width:520px){body:not(.capture) .top .options{gap:4px}body:not(.capture) .options button{min-width:0;padding:6px 8px;font-size:14px}}
+
+#publishReport{order:5;font-weight:700}
+body:not(.capture) #saveReport{background:var(--control);color:var(--ink);border-color:var(--edge)}
+#cloudDialog{width:min(460px,94vw);padding:22px}
+#cloudForm{display:grid;gap:14px;line-height:1.5;overflow-wrap:anywhere}
+#cloudForm input{width:100%;margin-top:6px}
+#cloudForm .flex{justify-content:flex-end}
+#cloudError{color:var(--orange)}
+body.capture #publishReport{display:none}
+@media(max-width:520px){body:not(.capture) .top .options{display:grid;grid-template-columns:1fr 1fr;gap:7px}body:not(.capture) .top .options button{width:100%}}
+@media print{#publishReport{display:none!important}}
 </style>
 </head>
 <body>
@@ -206,13 +217,14 @@ body.capture :is(#saveReport,#openSaved,#deleteSaved){display:none}
 
 </div></header>
 <main class="wrap">
-<div class="top"><div><div id="overline"></div><h1 id="title"></h1></div><div class="options"><button class="theme" id="theme" aria-label="Đổi màu giao diện"></button><button id="chooseExcel" class="primary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V3m-6 6 6-6 6 6M4 14v6h16v-6"/></svg>Nhập Excel</button><button id="saveReport" class="primary" title="Lưu báo cáo và bộ lọc trên trình duyệt này"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3zM8 3v6h8V3M7 21v-8h10v8"/></svg>Lưu</button><input hidden type="file" id="excelFile" accept=".xlsx,.xlsm,.xlsb"></div></div>
+<div class="top"><div><div id="overline"></div><h1 id="title"></h1></div><div class="options"><button class="theme" id="theme" aria-label="Đổi màu giao diện"></button><button id="chooseExcel" class="primary"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 16V3m-6 6 6-6 6 6M4 14v6h16v-6"/></svg>Nhập Excel</button><button id="saveReport" class="primary" title="Lưu báo cáo và bộ lọc trên trình duyệt này"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3zM8 3v6h8V3M7 21v-8h10v8"/></svg>Lưu máy</button><button id="publishReport" class="primary">Lưu chung</button><input hidden type="file" id="excelFile" accept=".xlsx,.xlsm,.xlsb"></div></div>
 <div class="fileBar"><div id="sync" role="status"></div><span id="fileStatus" role="status">Chọn file Loss Time (.xlsb, .xlsx, .xlsm) để xem riêng trên máy.</span><button hidden id="openSaved">Mở bản lưu</button><button hidden id="deleteSaved" title="Xóa bản lưu trên trình duyệt này">Xóa bản lưu</button><button hidden id="restoreReport">Về báo cáo chung</button></div><div id="tools"></div>
 <section id="metrics"></section>
 <div id="notice"></div>
 <div id="view"></div>
 <footer><span id="source"></span><span>H&amp;S TECH &nbsp; / &nbsp; LOSS TIME</span></footer>
 </main>
+<dialog id="cloudDialog"><form id="cloudForm"><h2>Lưu báo cáo chung</h2><p id="cloudInfo"></p><p>Mọi người có đường dẫn sẽ xem được toàn bộ báo cáo, kể cả chi tiết sự cố. Bộ lọc và file Excel gốc vẫn ở trên máy.</p><label>Mã cập nhật<input type="password" id="writeCode" autocomplete="off" required></label><p role="status" id="cloudError"></p><div class="flex"><button id="cancelCloud" type="button">Hủy</button><button id="confirmCloud" class="primary">Xác nhận lưu chung</button></div></form></dialog>
 <dialog id="incident"><button data-act="close" aria-label="Đóng" class="close">×</button><div id="sheet"></div></dialog>
 <script id="snapshot" type="application/json">{"year":2026,"week":52,"cols":[[0,null,0,null,23,302,60.33666666666667,419098.4866666667,11.5,302,30.168333333333337,104774.62166666667,50,null,0,-50,145,729.8333333333333,20.000000000000007,-125,195,97.5,null,20.000000000000007,-175,0,null,null,63698,-100.6666666666667,-355299.82,63698,null,null,null,null],
 [15,294,9.003333333333332,39704.7,7,294,7.93,16319.939999999999,11,294,8.466666666666665,54762.39999999999,145,490,0,-145,75,245,65.00000000000009,-9.999999999999915,220,110,661.5,65.00000000000009,-154.99999999999991,39714,0,9.30000000000291,15701,-318.5000000000004,-300.4399999999987,55415,-318.5000000000004,0.5224394724755632,-291.1399999999958,0.4775605275244367],
@@ -1763,7 +1775,7 @@ function graph(ds,vals){
 }
 function monthEnd(m){return new Date(Date.UTC(+m.slice(0,4),+m.slice(5),0)).toISOString().slice(0,10)}
 function lineView(ds){
- const main=events.filter(e=>!kind||e.kind===kind),period=ds[6].slice(0,7);
+ const main=events.filter(e=>!kind||e.kind===kind),period=(ds.includes(R.lastProd)?R.lastProd:ds[6].slice(0,4)===String(Y)?ds[6]:Y+'-12-31').slice(0,7);
  const months=Array.from({length:3},(_,i)=>new Date(Date.UTC(+period.slice(0,4),+period.slice(5)-3+i,1)).toISOString().slice(0,7));
  const weeks=[week-3,week-2,week-1,week].map(w=>start(w));
  const spans=[[Y+'-01-01',Y+'-12-31'],...months.map(m=>[m+'-01',monthEnd(m)]),...weeks.map(d=>[d,day(d,6)]),...ds.map(d=>[d,d])];
@@ -1930,23 +1942,81 @@ document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset.row
 let printedSize=0;window.addEventListener('beforeprint',()=>{if(tab==='detail'&&!printedSize){printedSize=size;size=Math.max(1,matched.length);page=1;rows()}});
 window.addEventListener('afterprint',()=>{if(printedSize){size=printedSize;printedSize=0;rows()}});
 syncText();render();
-let checking=false;
-async function checkVersion(){
- if(localFile||loading||document.hidden||location.protocol==='file:'||checking)return;checking=true;
- try{const r=await fetch('./version.json?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(12000)});
-  if(!r.ok)throw Error();const m=await r.json();
-  if(localFile||loading)return;
-  if(m.version!==R.version&&m.saved>=R.saved&&/^[a-f0-9]{20}$/.test(m.version)){
-   if($('incident').open||document.activeElement?.matches('input,select')){syncText('Có bản cập nhật mới');return}
-   const u=new URL(location.href);if(u.searchParams.get('v')!==m.version){u.searchParams.set('v',m.version);location.replace(u.href);return}
-  }syncText()
- }catch{if(!localFile)syncText('Đang xem bản đã tải')}finally{checking=false}
+const cloudURL='https://orpsimbjfetbknddtkxb.supabase.co/rest/v1/',publicKey='sb_publishable_bFfNY1GHdAsP4NYUJ2VPzQ_mQlxuvDG';
+let shared=published,revision=-1,checking=false,localBase=-1,autoSaved=false,expectedRevision=-1;
+async function cloudRequest(path,body){
+ const res=await fetch(cloudURL+path,{method:body?'POST':'GET',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(20000),headers:{apikey:publicKey,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify(body):undefined});
+ if(!res.ok){
+  const code=(await res.json().catch(()=>({}))).message;
+  throw Error(code==='lt_denied'?'Mã cập nhật không đúng.':code==='lt_conflict'?'Báo cáo chung vừa thay đổi. Kiểm tra bản mới trước khi lưu.':'Không thể kết nối Supabase.');
+ }
+ return res.json();
 }
-setInterval(checkVersion,45000);document.addEventListener('visibilitychange',checkVersion);window.addEventListener('online',checkVersion);
+async function checkVersion(){
+ if(loading||$('cloudDialog').open||document.hidden||checking||location.protocol==='file:')return;
+ checking=true;
+ try{
+  const [meta]=await cloudRequest('lt_reports?select=revision&single=eq.true');
+  if(loading)return;
+  if(!meta){revision=0;return}
+  if(meta.revision>revision){
+   const [row]=await cloudRequest('lt_reports?select=revision,report,updated_at&single=eq.true');
+   if(loading||row.revision<=revision)return;
+   shared={...row.report,version:'cloud-'+row.revision};revision=row.revision;
+  }
+  if(localFile&&autoSaved&&revision>localBase&&shared.saved>=R.saved){
+   autoSaved=false;
+   if(shared.saved===R.saved&&R.lastProd===shared.lastProd&&R.events.length===shared.events.length){
+    const view={tab,week,kind,F,area,lineNo,periodMode,anchor,focused,sortCol,dir};
+    showReport(shared,'',view);
+    message('Đã đồng bộ · '+R.events.length+' sự cố · Sản lượng đến '+date(R.lastProd));return;
+   }
+   showReport(shared,'');message('Đã mở báo cáo chung mới nhất. Bản lưu trên máy vẫn còn.');return;
+  }
+  if(localFile){
+   if(localBase>=0&&revision>localBase)$('restoreReport').textContent='Xem bản chung mới';
+   return;
+  }
+  if(R!==shared&&!$('incident').open&&!document.activeElement?.matches('input:focus,select:focus')){
+   showReport(shared,'');
+   message('Đã đồng bộ · '+shared.events.length+' sự cố · Sản lượng đến '+date(shared.lastProd));
+  }else if(R===shared)syncText();
+ }catch{if(!localFile)syncText('Chưa đồng bộ được')}finally{checking=false}
+}
+setInterval(checkVersion,45000);
+document.addEventListener('visibilitychange',checkVersion);
+window.addEventListener('online',checkVersion);
+$('publishReport').onclick=async()=>{
+ if(loading)return;
+ if(revision<0)await checkVersion();
+ if(revision<0)return message('Chưa kết nối được. Vui lòng thử lại.');
+ if(!localFile)return message('Hãy nhập Excel hoặc mở bản lưu trên máy trước khi lưu chung.');
+ if(localBase>=0&&revision>localBase)return message('Đã có bản chung mới. Hãy xem lại rồi nhập file để lưu.');
+ expectedRevision=revision;
+ $('cloudInfo').textContent=(R.saved<shared.saved||R.lastProd<shared.lastProd?'Cảnh báo: file cũ hơn báo cáo chung. ':'')+localFile+' · '+R.events.length+' sự cố · Sản lượng đến '+date(R.lastProd);
+ $('cloudError').textContent='';
+ $('cloudDialog').showModal();
+};
+$('cloudDialog').onclose=()=>{$('writeCode').value=''};
+$('cancelCloud').onclick=()=>$('cloudDialog').close();
+$('cloudForm').onsubmit=async ev=>{
+ ev.preventDefault();
+ if(loading)return;
+ lockFiles(true);$('confirmCloud').disabled=true;$('cloudError').textContent='Đang lưu…';
+ try{
+  const next=await cloudRequest('rpc/lt_publish',{p_key:$('writeCode').value.trim(),p_report:R,p_expected:expectedRevision});
+  revision=next;shared={...R,version:'cloud-'+next};
+  $('cloudDialog').close();showReport(shared,'');
+  message('Đã lưu chung · '+timeLabel(Date.now())+' · '+R.events.length+' sự cố');
+ }catch(e){$('cloudError').textContent=e.message+' Hãy kiểm tra lại báo cáo chung.'}
+ finally{$('writeCode').value='';lockFiles(false);$('confirmCloud').disabled=false}
+};
+
 
 function showReport(data,name,view){
  loadReport(data);resetScope();
- localFile=name;
+ localFile=name;localBase=revision;autoSaved=false;
+ $('restoreReport').textContent='Về báo cáo chung';
  week=latestWeek;kind='';F={};page=1;matched=[];cells=[];
  if(view){
   ({tab,week,kind,F,area,lineNo,periodMode,anchor,focused,sortCol,dir}=view);
@@ -1957,7 +2027,7 @@ function showReport(data,name,view){
  render();syncText();
 }
 const defaultHint=$('fileStatus').textContent;
-$('restoreReport').onclick=()=>{showReport(published,'');checkVersion()};
+$('restoreReport').onclick=()=>{showReport(shared,'');checkVersion()};
 $('chooseExcel').onclick=()=>$('excelFile').click();
 $('excelFile').onchange=async ev=>{
  const file=ev.target.files[0];ev.target.value='';
@@ -2003,7 +2073,7 @@ function savedButtons(available){
 }
 function lockFiles(busy){
  loading=busy;
- for(const id of ['chooseExcel','saveReport','openSaved','deleteSaved','restoreReport'])$(id).disabled=busy;
+ for(const id of ['publishReport','chooseExcel','saveReport','openSaved','deleteSaved','restoreReport'])$(id).disabled=busy;
 }
 function rememberSaved(active){
  try{localStorage.setItem('lt-show-saved',active?'1':'0')}catch{}
@@ -2018,7 +2088,7 @@ async function manageSaved(action){
    const name=localFile||'Báo cáo chung · '+date(R.lastProd);
    if(previous&&(previous.name!==name||previous.report.saved!==R.saved)&&!confirm('Thay bản lưu “'+previous.name+'” bằng “'+name+'” trên trình duyệt này?'))return;
    const stamp=Date.now();
-   await savedReport('put',{report:R,name,stamp,view:{tab,week,kind,F,area,lineNo,periodMode,anchor,focused,sortCol,dir}});
+   await savedReport('put',{report:R,name,stamp,base:localFile?localBase:revision,view:{tab,week,kind,F,area,lineNo,periodMode,anchor,focused,sortCol,dir}});
    savedButtons(true);rememberSaved(true);
    message('Đã lưu trên trình duyệt này · '+timeLabel(stamp)+' · '+name);
    return;
@@ -2032,6 +2102,7 @@ async function manageSaved(action){
   }
   if(action==='init'&&localStorage.getItem('lt-show-saved')!=='1')return;
   showReport(previous.report,previous.name,previous.view);
+  localBase=previous.base??0;autoSaved=action==='init';
   message('Bản lưu trên máy · '+timeLabel(previous.stamp)+' · '+previous.name);
  }catch{
   if(action!=='init')message('Không thể truy cập bản lưu. Kiểm tra quyền lưu dữ liệu và dung lượng trình duyệt.');
